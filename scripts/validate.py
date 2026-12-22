@@ -112,11 +112,16 @@ def validate_readme_assets(readme_path: Path = README_PATH) -> list[str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Validate profile config, SVGs, and README.")
+    parser = argparse.ArgumentParser(description="Validate profile config, SVGs, and Markdown.")
     parser.add_argument(
         "--check-readme",
         action="store_true",
         help="Validate relative image paths inside README.md.",
+    )
+    parser.add_argument(
+        "--markdown",
+        type=Path,
+        help="Validate relative image paths inside a specific Markdown file (e.g., PREVIEW.md).",
     )
     args = parser.parse_args()
 
@@ -130,7 +135,11 @@ def main() -> int:
         errors.extend(validate_svg_file(svg_file))
 
     if args.check_readme:
-        errors.extend(validate_readme_assets())
+        errors.extend(validate_readme_assets(README_PATH))
+
+    if args.markdown:
+        md_path = args.markdown if args.markdown.is_absolute() else ROOT_DIR / args.markdown
+        errors.extend(validate_readme_assets(md_path))
 
     if errors:
         print("Validation FAILED:", file=sys.stderr)
