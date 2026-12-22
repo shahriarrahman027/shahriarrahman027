@@ -682,7 +682,7 @@ def render_about(config: dict[str, Any]) -> str:
     identity = config["identity"]
     about = identity["about"]
 
-    width, height = 760, 212
+    width, height = 760, 222
     elements = panel_chrome(
         width,
         height,
@@ -693,33 +693,33 @@ def render_about(config: dict[str, Any]) -> str:
     )
 
     # Left & Right internal cards
-    card_y, card_h = 48, 114
+    card_y, card_h = 48, 122
     elements.extend([
-        el("rect", x=16, y=card_y, width=360, height=card_h, rx=6, fill=t.bg_card, stroke=t.border, stroke_width=1),
-        el("rect", x=384, y=card_y, width=360, height=card_h, rx=6, fill=t.bg_card, stroke=t.border, stroke_width=1),
+        el("rect", x=16, y=card_y, width=358, height=card_h, rx=6, fill=t.bg_card, stroke=t.border, stroke_width=1),
+        el("rect", x=386, y=card_y, width=358, height=card_h, rx=6, fill=t.bg_card, stroke=t.border, stroke_width=1),
         el("rect", x=16, y=card_y + 12, width=3, height=18, fill=t.accent),
-        el("rect", x=384, y=card_y + 12, width=3, height=18, fill=t.accent),
+        el("rect", x=386, y=card_y + 12, width=3, height=18, fill=t.accent),
         text_el(30, card_y + 24, about["engineering_title"], fill=t.text_primary, font_family=t.font_mono, font_size=11, font_weight=700, letter_spacing="0.08em"),
-        text_el(398, card_y + 24, about["creative_title"], fill=t.text_primary, font_family=t.font_mono, font_size=11, font_weight=700, letter_spacing="0.08em"),
+        text_el(400, card_y + 24, about["creative_title"], fill=t.text_primary, font_family=t.font_mono, font_size=11, font_weight=700, letter_spacing="0.08em"),
     ])
 
     for i, line in enumerate(about["engineering_lines"]):
         elements.append(
-            text_el(30, card_y + 48 + i * 17, line, fill=t.text_muted, font_family=t.font_sans, font_size=11.2, font_weight=400)
+            text_el(30, card_y + 49 + i * 17, line, fill=t.text_muted, font_family=t.font_sans, font_size=11.4, font_weight=400)
         )
     for i, line in enumerate(about["creative_lines"]):
         elements.append(
-            text_el(398, card_y + 48 + i * 17, line, fill=t.text_muted, font_family=t.font_sans, font_size=11.2, font_weight=400)
+            text_el(400, card_y + 49 + i * 17, line, fill=t.text_muted, font_family=t.font_sans, font_size=11.4, font_weight=400)
         )
 
     elements.append(
         text_el(
-            398,
-            card_y + 101,
-            f"TRAJECTORY  //  {identity['aspirations']}",
+            400,
+            card_y + 107,
+            identity["aspirations"],
             fill=t.text_primary,
             font_family=t.font_mono,
-            font_size=9.8,
+            font_size=10,
             font_weight=600,
         )
     )
@@ -728,7 +728,7 @@ def render_about(config: dict[str, Any]) -> str:
     elements.extend(
         pill_rows(
             16,
-            174,
+            182,
             width - 32,
             about["tags"],
             t,
@@ -736,10 +736,10 @@ def render_about(config: dict[str, Any]) -> str:
             stroke=t.border,
             text_fill=t.text_muted,
             dot_fill=t.accent,
-            font_size=10.2,
-            char_width=6.2,
+            font_size=9.8,
+            char_width=5.8,
             height=24,
-            gap_x=10,
+            gap_x=8,
         )
     )
 
@@ -784,8 +784,8 @@ def render_pixel_avatar(config: dict[str, Any]) -> str:
         "...010555665555555010...",
         "...040555555555555040...",
         "...040000005500000040...",
-        "...040666600006666040...",
-        "...040666605506666040...",
+        "...040655500005556040...",
+        "...040655505505556040...",
         "....0000000550000000....",
         ".....05555544555550.....",
         ".....05555555555550.....",
@@ -1042,39 +1042,44 @@ def render_section_header(
 def render_project_card(project: dict[str, Any], t: Theme, *, full_width: bool = False) -> str:
     """Section 05: Individual Clickable Project Card SVG."""
     width = 760 if full_width else 376
-    height = 160 if full_width else 192
-    wrap_cols = 88 if full_width else 44
+    height = 172 if full_width else 192
+    wrap_cols = 82 if full_width else 44
     desc_lines = textwrap.wrap(project["description"], width=wrap_cols)[:3]
+
+    title_size = 19 if full_width else 17
+    desc_size = 12.6 if full_width else 11.5
+    pill_size = 10.4 if full_width else 9.5
+    pill_cw = 6.3 if full_width else 5.9
 
     elements: list[str] = [
         el("rect", x=1, y=1, width=width - 2, height=height - 2, rx=8, fill=t.bg_card, stroke=t.border, stroke_width=1.2),
         el("rect", x=1, y=14, width=3.5, height=height - 28, fill=t.accent),
-        text_el(18, 26, f"PRJ // {project['index']}", fill=t.accent, font_family=t.font_mono, font_size=10, font_weight=700, letter_spacing="0.10em"),
-        text_el(width - 16, 26, project["category"].upper(), fill=t.text_subtle, font_family=t.font_mono, font_size=9.5, font_weight=500, text_anchor="end"),
+        text_el(18, 26, f"PRJ // {project['index']}", fill=t.accent, font_family=t.font_mono, font_size=10.2, font_weight=700, letter_spacing="0.10em"),
+        text_el(width - 16, 26, project["category"].upper(), fill=t.text_subtle, font_family=t.font_mono, font_size=9.8, font_weight=500, text_anchor="end"),
         el("line", x1=16, y1=36, x2=width - 16, y2=36, stroke=t.border, stroke_width=1),
-        text_el(18, 61, project["name"], fill=t.text_primary, font_family=t.font_sans, font_size=17, font_weight=700),
+        text_el(18, 62, project["name"], fill=t.text_primary, font_family=t.font_sans, font_size=title_size, font_weight=700),
     ]
 
     for idx, line in enumerate(desc_lines):
         elements.append(
-            text_el(18, 83 + idx * 17, line, fill=t.text_muted, font_family=t.font_sans, font_size=11.5)
+            text_el(18, 85 + idx * 18, line, fill=t.text_muted, font_family=t.font_sans, font_size=desc_size)
         )
 
-    pills_y = 122 if full_width else 128
+    pills_y = 132 if full_width else 128
     elements.extend(
         pill_rows(
             18,
             pills_y,
-            width - (150 if full_width else 36),
+            width - (154 if full_width else 36),
             project["technologies"],
             t,
             fill=t.bg_secondary,
             stroke=t.border,
             text_fill=t.text_muted,
             dot_fill=None,
-            font_size=9.5,
-            char_width=5.9,
-            height=21,
+            font_size=pill_size,
+            char_width=pill_cw,
+            height=22 if full_width else 21,
             gap_x=6,
             gap_y=6,
         )
@@ -1089,7 +1094,7 @@ def render_project_card(project: dict[str, Any], t: Theme, *, full_width: bool =
             "GITHUB REPO ->",
             fill=t.text_primary,
             font_family=t.font_mono,
-            font_size=9.5,
+            font_size=9.8,
             font_weight=600,
             letter_spacing="0.06em",
             text_anchor="end",
@@ -1113,7 +1118,7 @@ def render_tech_stack(config: dict[str, Any]) -> str:
     used = stack["used_in_projects"]
     exploring = stack["currently_exploring"]
 
-    width, height = 760, 274
+    width, height = 760, 304
     elements = panel_chrome(
         width,
         height,
@@ -1130,21 +1135,24 @@ def render_tech_stack(config: dict[str, Any]) -> str:
         text_el(width - 18, 56, used["subtitle"].upper(), fill=t.text_subtle, font_family=t.font_mono, font_size=9.5, text_anchor="end"),
     ])
 
-    # 2x2 grid of applied project tool groups
-    box_w, box_h = 356, 56
+    # 2x2 grid of applied project tool groups (generous height for multi-line groups)
+    box_w = 356
+    row_heights = [82, 60]
+    row_ys = [68, 160]
     for idx, group in enumerate(used["groups"]):
         col = idx % 2
         row = idx // 2
         bx = 16 + col * (box_w + 16)
-        by = 68 + row * (box_h + 10)
+        by = row_ys[row]
+        bh = row_heights[row]
         elements.extend([
-            el("rect", x=bx, y=by, width=box_w, height=box_h, rx=6, fill=t.bg_card, stroke=t.border, stroke_width=1),
-            text_el(bx + 12, by + 18, group["title"], fill=t.text_subtle, font_family=t.font_mono, font_size=9.2, font_weight=600, letter_spacing="0.09em"),
+            el("rect", x=bx, y=by, width=box_w, height=bh, rx=6, fill=t.bg_card, stroke=t.border, stroke_width=1),
+            text_el(bx + 12, by + 18, group["title"], fill=t.text_subtle, font_family=t.font_mono, font_size=9.5, font_weight=600, letter_spacing="0.09em"),
         ])
         elements.extend(
             pill_rows(
                 bx + 12,
-                by + 26,
+                by + 27,
                 box_w - 24,
                 group["items"],
                 t,
@@ -1155,11 +1163,12 @@ def render_tech_stack(config: dict[str, Any]) -> str:
                 char_width=6.0,
                 height=21,
                 gap_x=6,
+                gap_y=6,
             )
         )
 
-    # Tier 2: Currently Exploring (dashed crimson-tinted border)
-    exp_y = 202
+    # Tier 2: Currently Exploring (dashed border + crimson marker)
+    exp_y = 232
     elements.extend([
         el("rect", x=16, y=exp_y, width=width - 32, height=58, rx=6, fill=t.bg_secondary, stroke=t.border, stroke_width=1, stroke_dasharray="4 3"),
         el("rect", x=28, y=exp_y + 12, width=6, height=6, fill=t.accent, shape_rendering="crispEdges"),

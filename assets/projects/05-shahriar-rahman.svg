@@ -3,11 +3,11 @@
   <desc>My personal platform and creative archive.</desc>
   <rect x="1" y="1" width="374" height="190" rx="8" fill="#17171C" stroke="#292930" stroke-width="1.2" />
   <rect x="1" y="14" width="3.5" height="164" fill="#DC143C" />
-  <text x="18" y="26" fill="#DC143C" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.10em">PRJ // 05</text>
-  <text x="360" y="26" fill="#71717A" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="500" text-anchor="end">PERSONAL PLATFORM</text>
+  <text x="18" y="26" fill="#DC143C" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700" letter-spacing="0.10em">PRJ // 05</text>
+  <text x="360" y="26" fill="#71717A" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="500" text-anchor="end">PERSONAL PLATFORM</text>
   <line x1="16" y1="36" x2="360" y2="36" stroke="#292930" stroke-width="1" />
-  <text x="18" y="61" fill="#F4F4F5" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">Shahriar Rahman</text>
-  <text x="18" y="83" fill="#A1A1AA" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400">My personal platform and creative archive.</text>
+  <text x="18" y="62" fill="#F4F4F5" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">Shahriar Rahman</text>
+  <text x="18" y="85" fill="#A1A1AA" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400">My personal platform and creative archive.</text>
   <rect x="18" y="128" width="49.5" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
   <text x="28" y="142.0" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="500">Astro</text>
   <rect x="73.5" y="128" width="79.0" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
@@ -18,5 +18,5 @@
   <text x="224.0" y="142.0" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="500">CSS Tokens</text>
   <rect x="299.0" y="128" width="55.4" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
   <text x="309.0" y="142.0" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="500">Vercel</text>
-  <text x="360" y="176" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.06em" text-anchor="end">GITHUB REPO -&gt;</text>
+  <text x="360" y="176" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="600" letter-spacing="0.06em" text-anchor="end">GITHUB REPO -&gt;</text>
 </svg>

@@ -1,37 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 212" width="760" height="212" role="img" aria-label="About Md. Shahriar Rahman">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 222" width="760" height="222" role="img" aria-label="About Md. Shahriar Rahman">
   <title>About Md. Shahriar Rahman</title>
   <desc>CSE undergraduate at Daffodil International University exploring AI, ML, NLP, software engineering, and storytelling.</desc>
-  <rect x="1" y="1" width="758" height="210" rx="10" fill="#09090B" stroke="#292930" stroke-width="1.2" />
+  <rect x="1" y="1" width="758" height="220" rx="10" fill="#09090B" stroke="#292930" stroke-width="1.2" />
   <rect x="2" y="2" width="756" height="34" rx="9" fill="#111114" />
   <rect x="2" y="24" width="756" height="12" fill="#111114" />
   <line x1="1" y1="36" x2="759" y2="36" stroke="#292930" stroke-width="1" />
   <rect x="18" y="14" width="6" height="6" fill="#DC143C" />
   <text x="32" y="21" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.09em">02 // ABOUT_ME</text>
   <text x="742" y="21" fill="#71717A" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="500" letter-spacing="0.08em" text-anchor="end">DAFFODIL INTERNATIONAL UNIVERSITY, BANGLADESH</text>
-  <rect x="16" y="48" width="360" height="114" rx="6" fill="#17171C" stroke="#292930" stroke-width="1" />
-  <rect x="384" y="48" width="360" height="114" rx="6" fill="#17171C" stroke="#292930" stroke-width="1" />
+  <rect x="16" y="48" width="358" height="122" rx="6" fill="#17171C" stroke="#292930" stroke-width="1" />
+  <rect x="386" y="48" width="358" height="122" rx="6" fill="#17171C" stroke="#292930" stroke-width="1" />
   <rect x="16" y="60" width="3" height="18" fill="#DC143C" />
-  <rect x="384" y="60" width="3" height="18" fill="#DC143C" />
+  <rect x="386" y="60" width="3" height="18" fill="#DC143C" />
   <text x="30" y="72" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.08em">ENGINEERING &amp; AI EXPLORATION</text>
-  <text x="398" y="72" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.08em">CREATIVE IDENTITY &amp; DIRECTION</text>
-  <text x="30" y="96" fill="#A1A1AA" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400">CSE undergraduate at Daffodil International University, Bangladesh,</text>
-  <text x="30" y="113" fill="#A1A1AA" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400">building practical software while exploring Artificial Intelligence,</text>
-  <text x="30" y="130" fill="#A1A1AA" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400">Machine Learning, Deep Learning, NLP, and Computer Vision.</text>
-  <text x="30" y="147" fill="#A1A1AA" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400">Focused on Python development, clean engineering, and research.</text>
-  <text x="398" y="96" fill="#A1A1AA" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400">Alongside code and models, I write stories and explore filmmaking</text>
-  <text x="398" y="113" fill="#A1A1AA" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400">— treating software and visual narrative as connected crafts.</text>
-  <text x="398" y="130" fill="#A1A1AA" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400">Growing step by step toward AI engineering, research, and cinema.</text>
-  <text x="398" y="149" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="600">TRAJECTORY  //  AI Engineer · Researcher · Writer · Filmmaker</text>
-  <rect x="16" y="174" width="158.2" height="24" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
-  <rect x="24" y="183.5" width="5" height="5" fill="#DC143C" shape-rendering="crispEdges" />
-  <text x="34" y="189.5" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="500">AI &amp; Machine Learning</text>
-  <rect x="184.2" y="174" width="176.8" height="24" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
-  <rect x="192.2" y="183.5" width="5" height="5" fill="#DC143C" shape-rendering="crispEdges" />
-  <text x="202.2" y="189.5" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="500">Deep Learning · NLP · CV</text>
-  <rect x="371.0" y="174" width="207.8" height="24" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
-  <rect x="379.0" y="183.5" width="5" height="5" fill="#DC143C" shape-rendering="crispEdges" />
-  <text x="389.0" y="189.5" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="500">Python &amp; Software Engineering</text>
-  <rect x="16" y="205" width="220.2" height="24" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
-  <rect x="24" y="214.5" width="5" height="5" fill="#DC143C" shape-rendering="crispEdges" />
-  <text x="34" y="220.5" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="500">Research · Writing · Filmmaking</text>
+  <text x="400" y="72" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.08em">CREATIVE IDENTITY &amp; DIRECTION</text>
+  <text x="30" y="97" fill="#A1A1AA" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="400">CSE undergraduate at Daffodil International University,</text>
+  <text x="30" y="114" fill="#A1A1AA" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="400">building software while exploring Artificial Intelligence,</text>
+  <text x="30" y="131" fill="#A1A1AA" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="400">Machine Learning, Deep Learning, NLP, and Computer Vision.</text>
+  <text x="30" y="148" fill="#A1A1AA" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="400">Focused on Python development, engineering, and research.</text>
+  <text x="400" y="97" fill="#A1A1AA" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="400">Alongside code and models, I write stories and explore</text>
+  <text x="400" y="114" fill="#A1A1AA" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="400">filmmaking — treating engineering and narrative as crafts.</text>
+  <text x="400" y="131" fill="#A1A1AA" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="400">Growing toward AI engineering, research, writing &amp; film.</text>
+  <text x="400" y="155" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">AI Engineer · Researcher · Writer · Filmmaker</text>
+  <rect x="16" y="182" width="149.8" height="24" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <rect x="24" y="191.5" width="5" height="5" fill="#DC143C" shape-rendering="crispEdges" />
+  <text x="34" y="197.5" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="500">AI &amp; Machine Learning</text>
+  <rect x="173.8" y="182" width="167.2" height="24" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <rect x="181.8" y="191.5" width="5" height="5" fill="#DC143C" shape-rendering="crispEdges" />
+  <text x="191.8" y="197.5" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="500">Deep Learning · NLP · CV</text>
+  <rect x="349.0" y="182" width="155.6" height="24" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <rect x="357.0" y="191.5" width="5" height="5" fill="#DC143C" shape-rendering="crispEdges" />
+  <text x="367.0" y="197.5" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="500">Python &amp; Software Eng.</text>
+  <rect x="512.6" y="182" width="196.2" height="24" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <rect x="520.6" y="191.5" width="5" height="5" fill="#DC143C" shape-rendering="crispEdges" />
+  <text x="530.6" y="197.5" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="500">Writing · Storytelling · Film</text>
 </svg>
