@@ -9,10 +9,12 @@ import re
 import sys
 
 from defusedxml import ElementTree as SafeET
+from PIL import Image
 
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT_DIR / "profile" / "config.json"
+AVATAR_SOURCE_PATH = ROOT_DIR / "profile" / "avatar_source.png"
 ASSETS_DIR = ROOT_DIR / "assets"
 README_PATH = ROOT_DIR / "README.md"
 
@@ -102,6 +104,15 @@ def validate_config(config_path: Path = CONFIG_PATH) -> list[str]:
     tech = data.get("tech_stack", {})
     if "used_in_projects" not in tech or "currently_exploring" not in tech:
         errors.append("config.json: Must separate 'used_in_projects' and 'currently_exploring'")
+
+    if not AVATAR_SOURCE_PATH.exists():
+        errors.append("profile/avatar_source.png: Missing source photograph for pixel portrait")
+    else:
+        try:
+            with Image.open(AVATAR_SOURCE_PATH) as im:
+                im.verify()
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"profile/avatar_source.png: Invalid image file: {exc}")
 
     return errors
 

@@ -1,4 +1,4 @@
-<!-- Complete 10-section dashboard preview — original README.md remains untouched -->
+<!-- Dashboard preview — generated from profile/config.json -->
 <div align="center">
   <a href="https://github.com/shahriarrahman027">
     <img src="https://github.com/shahriarrahman027.png" width="84" height="84" alt="Md. Shahriar Rahman" />
@@ -11,7 +11,9 @@
 </div>
 
 <div align="center">
-  <img src="assets/pixel-avatar.svg" width="760" alt="Animated Pixel-Art Developer Console" />
+  <img src="assets/pixel-header.svg" width="760" alt="03 — Pixel Art Console" /><br />
+  <img src="assets/pixel-portrait.svg" width="296" alt="Pixel-Art Portrait of Md. Shahriar Rahman" />
+  <img src="assets/pixel-console.svg" width="456" alt="Pixel Art Console Telemetry and Equalizer" />
 </div>
 
 <div align="center">

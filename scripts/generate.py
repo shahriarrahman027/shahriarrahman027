@@ -9,12 +9,19 @@ import json
 from pathlib import Path
 import textwrap
 from typing import Any, Callable
+import urllib.request
+
+import numpy as np
+from PIL import Image, ImageEnhance, ImageFilter
+from scipy import ndimage
 
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT_DIR / "profile" / "config.json"
 ASSETS_DIR = ROOT_DIR / "assets"
+AVATAR_SOURCE_PATH = ROOT_DIR / "profile" / "avatar_source.png"
 PREVIEW_PATH = ROOT_DIR / "PREVIEW.md"
+README_PATH = ROOT_DIR / "README.md"
 
 
 @dataclass(frozen=True)
@@ -753,128 +760,262 @@ def render_about(config: dict[str, Any]) -> str:
     )
 
 
-def render_pixel_avatar(config: dict[str, Any]) -> str:
-    """Section 03: Original Animated Pixel-Art Console (assets/pixel-avatar.svg)."""
-    t = Theme.from_dict(config["theme"])
+def rgb_hex(rgb: Any) -> str:
+    """Convert an RGB sequence into an uppercase #RRGGBB hex string."""
+    return f"#{int(rgb[0]):02X}{int(rgb[1]):02X}{int(rgb[2]):02X}"
 
-    width, height = 760, 260
-    px = 7
-    sprite_x, sprite_y = 60, 62  # 24*7 = 168x168 inside 256x194 monitor frame
 
-    palette = {
-        "0": t.bg_primary,
-        "1": t.bg_card,
-        "2": t.border,
-        "3": "#3F3F46",
-        "4": t.text_muted,
-        "5": "#D4D4D8",
-        "6": t.text_primary,
-        "R": t.accent,
-        "M": t.accent_muted,
+def refresh_avatar_source(avatar_url: str, dest: Path = AVATAR_SOURCE_PATH) -> Path:
+    """Download the live GitHub avatar photograph locally for pixel conversion."""
+    req = urllib.request.Request(avatar_url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        data = resp.read()
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(data)
+    return dest
+
+
+def build_portrait_pixel_data(
+    avatar_path: Path = AVATAR_SOURCE_PATH,
+    grid_size: int = 60,
+) -> tuple[np.ndarray, dict[str, Any]]:
+    """Convert the real profile photograph into a refined quantized pixel matrix."""
+    if not avatar_path.exists():
+        raise FileNotFoundError(
+            f"Missing source photograph at {avatar_path}. Run with --refresh-avatar to download."
+        )
+
+    src = Image.open(avatar_path).convert("RGB")
+    crop_x0, crop_y0, crop_size = 112, 0, 310
+    crop = src.crop((crop_x0, crop_y0, crop_x0 + crop_size, crop_y0 + crop_size))
+    arr = np.array(crop, dtype=np.float32)
+    height_px, width_px, _ = arr.shape
+    r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    lum = 0.299 * r + 0.587 * g + 0.114 * b
+    yy, xx = np.mgrid[0:height_px, 0:width_px]
+
+    # Segment head, wavy hair, neck, white collar, and dark sweater from corridor/brick wall
+    face_dist = ((xx - 154.0) / 65.0) ** 2 + ((yy - 114.0) / 74.0) ** 2
+    hair_dist = ((xx - 148.0) / 75.0) ** 2 + ((yy - 60.0) / 62.0) ** 2
+    neck_box = (xx >= 114) & (xx <= 194) & (yy >= 165) & (yy <= 214)
+    collar_box = (xx >= 92) & (xx <= 216) & (yy >= 174) & (yy <= 246)
+    shoulder_band = yy >= 198
+
+    is_hair = (hair_dist <= 1.0) & (lum < 96) & ((r - b) < 24)
+    is_skin = (face_dist <= 1.0) & (lum > 35) & (lum < 235) & ((r - b) > 10)
+    is_collar = collar_box & (lum > 142) & (np.abs(r - b) < 28)
+    is_sweater = shoulder_band & (lum < 98) & ((r - b) < 22) & (xx >= 12) & (xx <= 298)
+
+    fg = is_hair | is_skin | is_collar | is_sweater | (neck_box & (lum < 210) & ((r - b) > 8))
+    fg = ndimage.binary_closing(fg, structure=np.ones((5, 5)))
+    fg = ndimage.binary_fill_holes(fg)
+    labels, num = ndimage.label(fg)
+    if num > 0:
+        sizes = ndimage.sum(fg, labels, range(1, num + 1))
+        fg = labels == (int(np.argmax(sizes)) + 1)
+    fg = ndimage.binary_opening(fg, structure=np.ones((3, 3)))
+    fg = ndimage.binary_fill_holes(fg)
+
+    # Separate collar wings cleanly from throat shadow & sweater rib
+    collar_wing_mask = collar_box & fg & (lum > 164) & (np.abs(r - b) < 26)
+    is_face_interior = (face_dist <= 0.96) & (yy > 64)
+    is_dark_region = fg & (~is_skin) & (~collar_wing_mask) & (~neck_box) & (~is_face_interior)
+
+    fg_mask = np.array(
+        Image.fromarray(fg.astype(np.uint8) * 255).resize((grid_size, grid_size), Image.Resampling.BILINEAR)
+    ) > 130
+    shirt_mask = (
+        np.array(
+            Image.fromarray(collar_wing_mask.astype(np.uint8) * 255).resize(
+                (grid_size, grid_size), Image.Resampling.BILINEAR
+            )
+        )
+        > 115
+    ) & fg_mask
+    dark_mask = (
+        np.array(
+            Image.fromarray(is_dark_region.astype(np.uint8) * 255).resize(
+                (grid_size, grid_size), Image.Resampling.BILINEAR
+            )
+        )
+        > 128
+    ) & fg_mask & (~shirt_mask)
+    skin_mask = fg_mask & (~shirt_mask) & (~dark_mask)
+
+    # Keep sweater below chin strictly dark/collar without stray skin specks
+    skin_mask[40:, :] = False
+    dark_mask[40:, :] = fg_mask[40:, :] & (~shirt_mask[40:, :])
+    # Keep sweater crew-neck center cleanly dark rather than flat grey bar
+    shirt_mask[39:43, 25:35] = False
+    dark_mask[39:43, 25:35] = fg_mask[39:43, 25:35]
+
+    rgb_enh = ImageEnhance.Contrast(crop).enhance(1.14)
+    rgb_enh = rgb_enh.filter(ImageFilter.UnsharpMask(radius=2.0, percent=135, threshold=3))
+    rgb_small = np.array(rgb_enh.resize((grid_size, grid_size), Image.Resampling.LANCZOS), dtype=np.float32)
+
+    out = np.full((grid_size, grid_size, 3), [9, 9, 11], dtype=np.uint8)
+
+    # Adaptive skin quantization via Pillow MedianCut (no noisy dithering)
+    skin_strip = Image.fromarray(rgb_small[skin_mask].reshape(1, -1, 3).astype(np.uint8))
+    q_skin = (
+        np.array(
+            skin_strip.quantize(colors=8, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
+        )
+        .reshape(-1, 3)
+    )
+    out[skin_mask] = q_skin
+
+    # Crisp cool off-white shirt collar ramp
+    s_vals = rgb_small[shirt_mask]
+    s_lum = 0.299 * s_vals[:, 0] + 0.587 * s_vals[:, 1] + 0.114 * s_vals[:, 2]
+    out[shirt_mask] = np.where(
+        s_lum[:, None] > 210,
+        [232, 232, 238],
+        np.where(s_lum[:, None] > 175, [196, 198, 210], [148, 152, 166]),
+    ).astype(np.uint8)
+
+    # Cool obsidian/slate hair & ribbed sweater ramp
+    d_vals = rgb_small[dark_mask]
+    d_lum = 0.299 * d_vals[:, 0] + 0.587 * d_vals[:, 1] + 0.114 * d_vals[:, 2]
+    dark_out = np.zeros((len(d_lum), 3), dtype=np.uint8)
+    dark_out[d_lum < 34] = [18, 18, 23]
+    dark_out[(d_lum >= 34) & (d_lum < 50)] = [28, 28, 36]
+    dark_out[(d_lum >= 50) & (d_lum < 68)] = [41, 42, 52]
+    dark_out[(d_lum >= 68) & (d_lum < 88)] = [58, 60, 72]
+    dark_out[d_lum >= 88] = [82, 84, 96]
+    out[dark_mask] = dark_out
+
+    # Balance left eyebrow weight softly to match right eyebrow definition
+    if 0.299 * out[19, 23, 0] + 0.587 * out[19, 23, 1] + 0.114 * out[19, 23, 2] > 80:
+        out[19, 23] = [68, 42, 26]
+
+    # Calibrated 4x2 eye sockets mapped from source photo coordinates
+    left_eye_x, right_eye_x, eye_y = 23, 33, 21
+    left_lid_color = rgb_hex(out[eye_y - 1, left_eye_x + 1])
+    right_lid_color = rgb_hex(out[eye_y - 1, right_eye_x + 1])
+    left_under_color = out[eye_y + 2, left_eye_x + 1].copy()
+    right_under_color = out[eye_y + 2, right_eye_x + 1].copy()
+
+    # Paint refined natural sclera & lower lid into base sprite
+    out[eye_y, left_eye_x : left_eye_x + 4] = [[218, 210, 202], [230, 224, 218], [230, 224, 218], [218, 210, 202]]
+    out[eye_y, right_eye_x : right_eye_x + 4] = [[200, 190, 182], [218, 210, 202], [218, 210, 202], [200, 190, 182]]
+    out[eye_y + 1, left_eye_x : left_eye_x + 4] = left_under_color
+    out[eye_y + 1, right_eye_x : right_eye_x + 4] = right_under_color
+
+    meta = {
+        "grid_size": grid_size,
+        "left_eye_x": left_eye_x,
+        "right_eye_x": right_eye_x,
+        "eye_y": eye_y,
+        "left_lid_color": left_lid_color,
+        "right_lid_color": right_lid_color,
+        "unique_colors": int(len(np.unique(out.reshape(-1, 3), axis=0))),
     }
+    return out, meta
 
-    portrait_rows = [
-        "........................",
-        ".......0000000000.......",
-        ".....00111331111100.....",
-        "....0113311111131110....",
-        "...011111111111111110...",
-        "...011110000000011110...",
-        "...011005555555500110...",
-        "...010555665555555010...",
-        "...040555555555555040...",
-        "...040000005500000040...",
-        "...040655500005556040...",
-        "...040655505505556040...",
-        "....0000000550000000....",
-        ".....05555544555550.....",
-        ".....05555555555550.....",
-        "......055544445550......",
-        ".......0555555550.......",
-        "........00444400........",
-        ".....00011044011000.....",
-        "....0112211RR1122110....",
-        "...011221111111122110...",
-        "...011110000000011110...",
-        "...01110222RR22201110...",
-        "...000002222222200000...",
-    ]
+
+def compile_rgb_matrix(
+    grid: np.ndarray,
+    origin_x: float,
+    origin_y: float,
+    pixel_size: int,
+    skip_color: tuple[int, int, int] = (9, 9, 11),
+) -> list[str]:
+    """Run-length merge horizontal pixel spans from an HxWx3 numpy RGB grid."""
+    rects: list[str] = []
+    rows, cols, _ = grid.shape
+    for r_idx in range(rows):
+        col = 0
+        while col < cols:
+            pixel = (int(grid[r_idx, col, 0]), int(grid[r_idx, col, 1]), int(grid[r_idx, col, 2]))
+            if pixel == skip_color:
+                col += 1
+                continue
+            run_end = col + 1
+            while run_end < cols and (
+                int(grid[r_idx, run_end, 0]),
+                int(grid[r_idx, run_end, 1]),
+                int(grid[r_idx, run_end, 2]),
+            ) == pixel:
+                run_end += 1
+            rects.append(
+                el(
+                    "rect",
+                    x=origin_x + col * pixel_size,
+                    y=origin_y + r_idx * pixel_size,
+                    width=(run_end - col) * pixel_size,
+                    height=pixel_size,
+                    fill=rgb_hex(pixel),
+                    shape_rendering="crispEdges",
+                )
+            )
+            col = run_end
+    return rects
+
+
+def render_pixel_portrait(config: dict[str, Any]) -> str:
+    """Section 03A: Standalone Pillow-Generated Animated Pixel Portrait (assets/pixel-portrait.svg)."""
+    t = Theme.from_dict(config["theme"])
+    grid, meta = build_portrait_pixel_data()
+    grid_size = meta["grid_size"]
+
+    width, height = 296, 296
+    px = 4  # 60 * 4 = 240x240 crisp pixel grid inside 296x296 frame
+    sprite_x = 28
+    sprite_y = 44
+
+    lx = meta["left_eye_x"]
+    rx = meta["right_eye_x"]
+    ey = meta["eye_y"]
 
     styles = f"""
     @keyframes eyeGaze {{
-      0%, 22% {{ transform: translateX(0px); }}
-      24%, 44% {{ transform: translateX(-{px}px); }}
-      46%, 68% {{ transform: translateX(0px); }}
+      0%, 24% {{ transform: translateX(0px); }}
+      26%, 46% {{ transform: translateX(-{px}px); }}
+      48%, 68% {{ transform: translateX(0px); }}
       70%, 88% {{ transform: translateX({px}px); }}
       90%, 100% {{ transform: translateX(0px); }}
     }}
     @keyframes eyeBlink {{
-      0%, 89%, 96%, 100% {{ opacity: 0; }}
-      90%, 95% {{ opacity: 1; }}
-    }}
-    @keyframes motePulse {{
-      0%, 100% {{ opacity: 0.15; }}
-      50% {{ opacity: 0.95; }}
+      0%, 90%, 96%, 100% {{ opacity: 0; }}
+      91%, 95% {{ opacity: 1; }}
     }}
     @keyframes recBlink {{
       0%, 54% {{ opacity: 1; }}
-      55%, 100% {{ opacity: 0.2; }}
+      55%, 100% {{ opacity: 0.25; }}
     }}
-    @keyframes eqBarA {{
-      0%, 100% {{ transform: scaleY(0.35); }}
-      35% {{ transform: scaleY(0.95); }}
-      70% {{ transform: scaleY(0.55); }}
+    @keyframes motePulse {{
+      0%, 100% {{ opacity: 0.2; }}
+      50% {{ opacity: 0.9; }}
     }}
-    @keyframes eqBarB {{
-      0%, 100% {{ transform: scaleY(0.8); }}
-      40% {{ transform: scaleY(0.3); }}
-      75% {{ transform: scaleY(1.0); }}
-    }}
-    @keyframes eqBarC {{
-      0%, 100% {{ transform: scaleY(0.5); }}
-      45% {{ transform: scaleY(0.9); }}
-      80% {{ transform: scaleY(0.25); }}
-    }}
-    .eye-gaze {{ animation: eyeGaze 6.4s steps(1, end) infinite; }}
+    .eye-gaze {{ animation: eyeGaze 7.2s steps(1, end) infinite; }}
     .eye-blink {{ animation: eyeBlink 4.6s steps(1, end) infinite; }}
-    .mote {{ animation: motePulse 2.8s steps(2, end) infinite; }}
-    .rec-dot {{ animation: recBlink 1.6s steps(1, end) infinite; }}
-    .eq-a, .eq-b, .eq-c {{
-      transform-box: fill-box;
-      transform-origin: bottom center;
-    }}
-    .eq-a {{ animation: eqBarA 1.8s steps(4, end) infinite; }}
-    .eq-b {{ animation: eqBarB 2.1s steps(4, end) infinite; }}
-    .eq-c {{ animation: eqBarC 1.5s steps(4, end) infinite; }}
+    .rec-dot {{ animation: recBlink 1.8s steps(1, end) infinite; }}
+    .mote {{ animation: motePulse 3.2s steps(2, end) infinite; }}
     """.strip()
 
-    elements = panel_chrome(
-        width,
-        height,
-        "03",
-        "PIXEL_CONSOLE",
-        "CRISP_EDGES // CSS STEPS()",
-        t,
-    )
-
-    # Left pixel viewport frame
-    vp_x, vp_y, vp_w, vp_h = 16, 48, 256, 196
-    elements.append(dot_grid_defs("pixelStageGrid", 14, 14, t.grid_dot, radius=0.8))
-    elements.extend([
-        el("rect", x=vp_x, y=vp_y, width=vp_w, height=vp_h, rx=6, fill=t.bg_secondary, stroke=t.border, stroke_width=1),
-        el("rect", x=vp_x + 6, y=vp_y + 6, width=vp_w - 12, height=vp_h - 12, fill="url(#pixelStageGrid)"),
-    ])
-    elements.extend(corner_brackets(vp_x + 6, vp_y + 6, vp_w - 12, vp_h - 12, 7, t.accent, 1.3))
-
-    # Subtle ambient pixel motes around sprite
-    motes = [
-        (34, 72, t.accent, "0.0s"),
-        (244, 82, t.accent_muted, "0.7s"),
-        (38, 178, t.border, "1.1s"),
-        (240, 160, t.accent, "1.7s"),
-        (232, 68, t.text_subtle, "0.4s"),
+    elements: list[str] = [
+        dot_grid_defs("portraitBgGrid", 16, 16, t.grid_dot, radius=0.8),
+        el("rect", x=1, y=1, width=width - 2, height=height - 2, rx=10, fill=t.bg_primary, stroke=t.border, stroke_width=1.2),
+        # Top compact portrait bezel bar
+        el("rect", x=2, y=2, width=width - 4, height=30, rx=9, fill=t.bg_secondary),
+        el("rect", x=2, y=20, width=width - 4, height=12, fill=t.bg_secondary),
+        el("line", x1=1, y1=32, x2=width - 1, y2=32, stroke=t.border, stroke_width=1),
+        el("rect", x=14, y=14, width=6, height=6, fill=t.accent, shape_rendering="crispEdges", css_class="rec-dot"),
+        text_el(26, 20, f"PORTRAIT // {grid_size}x{grid_size}", fill=t.text_primary, font_family=t.font_mono, font_size=10, font_weight=700, letter_spacing="0.08em"),
+        text_el(width - 14, 20, f"{meta['unique_colors']}C · LIVE", fill=t.accent, font_family=t.font_mono, font_size=9.5, font_weight=600, text_anchor="end"),
+        # Inset dark pixel viewport
+        el("rect", x=14, y=40, width=width - 28, height=244, rx=6, fill=t.bg_primary, stroke=t.border, stroke_width=1),
+        el("rect", x=15, y=41, width=width - 30, height=242, fill="url(#portraitBgGrid)"),
     ]
-    for mx, my, mcolor, mdelay in motes:
+
+    # Subtle crimson studio corner motes inside viewport
+    for mx, my, mfill, mdelay in [
+        (24, 52, t.accent, "0.0s"),
+        (264, 58, t.accent_muted, "0.8s"),
+        (260, 260, t.accent, "1.6s"),
+        (24, 252, t.border, "1.1s"),
+    ]:
         elements.append(
             el(
                 "rect",
@@ -882,61 +1023,118 @@ def render_pixel_avatar(config: dict[str, Any]) -> str:
                 y=my,
                 width=px,
                 height=px,
-                fill=mcolor,
+                fill=mfill,
                 shape_rendering="crispEdges",
                 css_class="mote",
                 style=f"animation-delay: {mdelay};",
             )
         )
 
-    # Pixel sprite base + animated eyes + blinking eyelids
-    elements.extend(compile_pixel_rows(portrait_rows, palette, sprite_x, sprite_y, px))
+    # Compile quantized real photograph pixel spans
+    elements.extend(compile_rgb_matrix(grid, sprite_x, sprite_y, px))
 
-    # Pupils inside 4px lenses (cols 7..8 and 15..16 on rows 10..11) + white glint
-    pupil_nodes = [
-        el("rect", x=sprite_x + 7 * px, y=sprite_y + 10 * px, width=2 * px, height=2 * px, fill=t.bg_primary, shape_rendering="crispEdges"),
-        el("rect", x=sprite_x + 15 * px, y=sprite_y + 10 * px, width=2 * px, height=2 * px, fill=t.bg_primary, shape_rendering="crispEdges"),
-        el("rect", x=sprite_x + 7 * px, y=sprite_y + 10 * px, width=px, height=px, fill=t.text_primary, shape_rendering="crispEdges"),
-        el("rect", x=sprite_x + 15 * px, y=sprite_y + 10 * px, width=px, height=px, fill=t.text_primary, shape_rendering="crispEdges"),
-    ]
+    # Animated iris & subtle lower-iris shade shifted cleanly inside 4x2 sockets
+    pupil_nodes: list[str] = []
+    for base_col in (lx + 1, rx + 1):
+        px_x = sprite_x + base_col * px
+        py_y = sprite_y + ey * px
+        pupil_nodes.extend([
+            el("rect", x=px_x, y=py_y, width=px, height=px, fill="#181210", shape_rendering="crispEdges"),
+            el("rect", x=px_x + px, y=py_y, width=px, height=px, fill="#261C18", shape_rendering="crispEdges"),
+            el("rect", x=px_x, y=py_y + px, width=px, height=px, fill="#36261E", shape_rendering="crispEdges"),
+            el("rect", x=px_x + px, y=py_y + px, width=px, height=px, fill="#443024", shape_rendering="crispEdges"),
+        ])
     elements.append(el("g", "".join(pupil_nodes), css_class="eye-gaze"))
 
-    # Eyelid blink overlay covering lens rows 10..11
+    # Natural upper-eyelid blink overlay matched to exact left/right skin illumination
     blink_nodes = [
-        el("rect", x=sprite_x + 6 * px, y=sprite_y + 10 * px, width=4 * px, height=px, fill="#D4D4D8", shape_rendering="crispEdges"),
-        el("rect", x=sprite_x + 6 * px, y=sprite_y + 11 * px, width=4 * px, height=px, fill=t.bg_primary, shape_rendering="crispEdges"),
-        el("rect", x=sprite_x + 14 * px, y=sprite_y + 10 * px, width=4 * px, height=px, fill="#D4D4D8", shape_rendering="crispEdges"),
-        el("rect", x=sprite_x + 14 * px, y=sprite_y + 11 * px, width=4 * px, height=px, fill=t.bg_primary, shape_rendering="crispEdges"),
+        el("rect", x=sprite_x + lx * px, y=sprite_y + ey * px, width=4 * px, height=px, fill=meta["left_lid_color"], shape_rendering="crispEdges"),
+        el("rect", x=sprite_x + lx * px, y=sprite_y + (ey + 1) * px, width=4 * px, height=px, fill="#261B16", shape_rendering="crispEdges"),
+        el("rect", x=sprite_x + rx * px, y=sprite_y + ey * px, width=4 * px, height=px, fill=meta["right_lid_color"], shape_rendering="crispEdges"),
+        el("rect", x=sprite_x + rx * px, y=sprite_y + (ey + 1) * px, width=4 * px, height=px, fill="#1C1412", shape_rendering="crispEdges"),
     ]
     elements.append(el("g", "".join(blink_nodes), css_class="eye-blink"))
 
-    # Viewport top corner REC beacon
-    elements.extend([
-        el("rect", x=vp_x + 16, y=vp_y + 14, width=6, height=6, fill=t.accent, shape_rendering="crispEdges", css_class="rec-dot"),
-        text_el(vp_x + 28, vp_y + 20, "IDLE // 24x24", fill=t.text_subtle, font_family=t.font_mono, font_size=9.5, font_weight=600),
-    ])
+    # Crimson framing corners and subtle bottom crimson studio rule
+    elements.extend(corner_brackets(18, 44, width - 36, 236, 7, t.accent, 1.3))
+    elements.append(el("rect", x=14, y=282, width=width - 28, height=2, fill=t.accent_muted))
 
-    # Right console panel
-    rc_x, rc_y, rc_w, rc_h = 286, 48, 458, 196
-    elements.extend([
-        el("rect", x=rc_x, y=rc_y, width=rc_w, height=rc_h, rx=6, fill=t.bg_card, stroke=t.border, stroke_width=1),
-        text_el(rc_x + 16, rc_y + 24, "OPERATOR CONSOLE  ·  SPRITE_027", fill=t.text_primary, font_family=t.font_mono, font_size=11, font_weight=700, letter_spacing="0.08em"),
-        text_el(rc_x + rc_w - 16, rc_y + 24, "PURE SVG + CSS", fill=t.accent, font_family=t.font_mono, font_size=10, font_weight=600, text_anchor="end"),
-        el("line", x1=rc_x + 16, y1=rc_y + 36, x2=rc_x + rc_w - 16, y2=rc_y + 36, stroke=t.border, stroke_width=1),
-        text_el(rc_x + 16, rc_y + 57, "Custom pixel portrait built from code with synchronized blinking,", fill=t.text_muted, font_family=t.font_sans, font_size=11.5),
-        text_el(rc_x + 16, rc_y + 74, "gaze tracking, ambient dust motes, and a stepped telemetry equalizer.", fill=t.text_muted, font_family=t.font_sans, font_size=11.5),
-    ])
+    return svg_document(
+        width=width,
+        height=height,
+        title="Md. Shahriar Rahman — Animated Pixel Portrait",
+        desc="Pixel-art portrait converted via Python and Pillow from GitHub avatar with blinking and subtle gaze movement.",
+        styles=styles,
+        body=elements,
+    )
+
+
+def render_pixel_console(config: dict[str, Any]) -> str:
+    """Section 03B: Companion Pixel Console Readout & Equalizer (assets/pixel-console.svg)."""
+    t = Theme.from_dict(config["theme"])
+    identity = config["identity"]
+    _, meta = build_portrait_pixel_data()
+
+    width, height = 456, 296
+    styles = """
+    @keyframes eqBarA {
+      0%, 100% { transform: scaleY(0.35); }
+      35% { transform: scaleY(0.95); }
+      70% { transform: scaleY(0.55); }
+    }
+    @keyframes eqBarB {
+      0%, 100% { transform: scaleY(0.8); }
+      40% { transform: scaleY(0.3); }
+      75% { transform: scaleY(1.0); }
+    }
+    @keyframes eqBarC {
+      0%, 100% { transform: scaleY(0.5); }
+      45% { transform: scaleY(0.9); }
+      80% { transform: scaleY(0.25); }
+    }
+    .eq-a, .eq-b, .eq-c {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+    }
+    .eq-a { animation: eqBarA 1.8s steps(4, end) infinite; }
+    .eq-b { animation: eqBarB 2.1s steps(4, end) infinite; }
+    .eq-c { animation: eqBarC 1.5s steps(4, end) infinite; }
+    """.strip()
+
+    elements = [
+        el("rect", x=1, y=1, width=width - 2, height=height - 2, rx=10, fill=t.bg_card, stroke=t.border, stroke_width=1.2),
+        el("rect", x=2, y=2, width=width - 4, height=30, rx=9, fill=t.bg_secondary),
+        el("rect", x=2, y=20, width=width - 4, height=12, fill=t.bg_secondary),
+        el("line", x1=1, y1=32, x2=width - 1, y2=32, stroke=t.border, stroke_width=1),
+        el("rect", x=14, y=14, width=6, height=6, fill=t.accent, shape_rendering="crispEdges"),
+        text_el(26, 20, "CONSOLE // AVATAR_CONVERSION", fill=t.text_primary, font_family=t.font_mono, font_size=10, font_weight=700, letter_spacing="0.08em"),
+        text_el(width - 14, 20, "PILLOW + CSS STEPS()", fill=t.text_subtle, font_family=t.font_mono, font_size=9.5, font_weight=600, text_anchor="end"),
+        text_el(18, 57, f"PIXEL PORTRAIT ENGINE  ·  @{identity['username'].upper()}", fill=t.text_primary, font_family=t.font_mono, font_size=11, font_weight=700, letter_spacing="0.05em"),
+        text_el(18, 77, "Converted from my live GitHub profile photograph using Pillow", fill=t.text_muted, font_family=t.font_sans, font_size=11.5),
+        text_el(18, 94, "median-cut skin/cloth quantization, crisp edges & CSS eye loops.", fill=t.text_muted, font_family=t.font_sans, font_size=11.5),
+    ]
+
+    # Telemetry metadata card
+    meta_x, meta_y, meta_w, meta_h = 16, 108, width - 32, 68
+    elements.append(el("rect", x=meta_x, y=meta_y, width=meta_w, height=meta_h, rx=6, fill=t.bg_secondary, stroke=t.border, stroke_width=1))
+    specs = [
+        ("SOURCE", "github.com/shahriarrahman027.png"),
+        ("GRID / COLORS", f"{meta['grid_size']}x{meta['grid_size']} px · {meta['unique_colors']} quantized tones"),
+        ("ANIMATION", "Natural blink + L/R gaze (pure CSS)"),
+    ]
+    for idx, (label, val) in enumerate(specs):
+        sy = meta_y + 20 + idx * 18
+        elements.append(text_el(meta_x + 12, sy, label, fill=t.accent if idx == 2 else t.text_subtle, font_family=t.font_mono, font_size=9.5, font_weight=600))
+        elements.append(text_el(meta_x + 122, sy, val, fill=t.text_primary if idx == 2 else t.text_muted, font_family=t.font_mono, font_size=9.8, font_weight=500))
 
     # Stepped crimson & zinc pixel signal equalizer
-    eq_x, eq_y = rc_x + 16, rc_y + 92
-    elements.append(
-        el("rect", x=eq_x, y=eq_y, width=rc_w - 32, height=54, rx=5, fill=t.bg_secondary, stroke=t.border, stroke_width=1)
-    )
-    bar_heights = [20, 34, 26, 38, 18, 30, 36, 22, 28, 38, 24, 32, 16, 34, 28, 20, 36, 24, 30, 18]
+    eq_x, eq_y, eq_w = 16, 188, width - 32
+    elements.append(el("rect", x=eq_x, y=eq_y, width=eq_w, height=56, rx=6, fill=t.bg_secondary, stroke=t.border, stroke_width=1))
+    bar_heights = [20, 34, 26, 40, 18, 30, 36, 22, 28, 40, 24, 32, 16, 34, 28, 20, 36, 24, 30]
     bar_classes = ["eq-a", "eq-b", "eq-c"]
     for idx, bh in enumerate(bar_heights):
-        bx = eq_x + 14 + idx * 20
-        by = eq_y + 46 - bh
+        bx = eq_x + 16 + idx * 21
+        by = eq_y + 48 - bh
         is_crimson = idx % 3 == 0 or idx in {3, 9, 16}
         bfill = t.accent if idx in {3, 9, 16} else (t.accent_muted if is_crimson else t.border)
         bcls = bar_classes[idx % 3]
@@ -955,13 +1153,13 @@ def render_pixel_avatar(config: dict[str, Any]) -> str:
             )
         )
 
-    # Bottom pixel console tags
+    # Bottom console tags
     elements.extend(
         pill_rows(
-            rc_x + 16,
-            rc_y + 158,
-            rc_w - 32,
-            ["AI / ML RESEARCH", "PYTHON SYSTEMS", "WRITING & FILMMAKING"],
+            16,
+            258,
+            width - 32,
+            ["AI / ML RESEARCH", "PYTHON SYSTEMS", "WRITING & FILM"],
             t,
             fill=t.bg_secondary,
             stroke=t.border,
@@ -977,8 +1175,8 @@ def render_pixel_avatar(config: dict[str, Any]) -> str:
     return svg_document(
         width=width,
         height=height,
-        title="Animated Pixel-Art Developer Console",
-        desc="Original SVG pixel-art portrait with blinking eyes, gaze shift, and stepped equalizer.",
+        title="Pixel Art Console Telemetry",
+        desc="Companion console metadata and animated stepped equalizer for the pixel portrait.",
         styles=styles,
         body=elements,
     )
@@ -1361,8 +1559,8 @@ def render_footer(config: dict[str, Any]) -> str:
     )
 
 
-def render_preview_markdown(config: dict[str, Any]) -> str:
-    """Assemble the full 10-section GitHub-compatible dashboard inside PREVIEW.md."""
+def render_dashboard_markdown(config: dict[str, Any], *, is_preview: bool) -> str:
+    """Assemble the complete 10-section GitHub-compatible dashboard Markdown."""
     identity = config["identity"]
     stats = config["stats_services"]
     projects = config["projects"]
@@ -1392,8 +1590,14 @@ def render_preview_markdown(config: dict[str, Any]) -> str:
         for c in contacts
     )
 
+    header_comment = (
+        "<!-- Dashboard preview — generated from profile/config.json -->"
+        if is_preview
+        else "<!-- GitHub Profile Dashboard — built with custom SVGs and scripts/generate.py -->"
+    )
+
     sections = [
-        "<!-- Complete 10-section dashboard preview — original README.md remains untouched -->",
+        header_comment,
         '<div align="center">',
         f'  <a href="{identity["profile_url"]}">',
         f'    <img src="{identity["avatar_url"]}" width="84" height="84" alt="{escape(identity["name"], quote=True)}" />',
@@ -1406,7 +1610,9 @@ def render_preview_markdown(config: dict[str, Any]) -> str:
         "</div>",
         "",
         '<div align="center">',
-        '  <img src="assets/pixel-avatar.svg" width="760" alt="Animated Pixel-Art Developer Console" />',
+        '  <img src="assets/pixel-header.svg" width="760" alt="03 — Pixel Art Console" /><br />',
+        '  <img src="assets/pixel-portrait.svg" width="296" alt="Pixel-Art Portrait of Md. Shahriar Rahman" />',
+        '  <img src="assets/pixel-console.svg" width="456" alt="Pixel Art Console Telemetry and Equalizer" />',
         "</div>",
         "",
         '<div align="center">',
@@ -1445,13 +1651,23 @@ def render_preview_markdown(config: dict[str, Any]) -> str:
     return "\n".join(sections)
 
 
-def write_all_assets(config: dict[str, Any], targets: list[str] | None = None, write_preview: bool = False) -> list[Path]:
-    """Generate selected SVG assets (and optionally PREVIEW.md) from profile/config.json."""
+def write_all_assets(
+    config: dict[str, Any],
+    targets: list[str] | None = None,
+    write_preview: bool = False,
+    write_readme: bool = False,
+) -> list[Path]:
+    """Generate selected SVG assets (and optionally PREVIEW.md / README.md) from profile/config.json."""
     t = Theme.from_dict(config["theme"])
     single_builders: dict[str, tuple[Path, Callable[[dict[str, Any]], str]]] = {
         "header": (ASSETS_DIR / "header.svg", render_header),
         "about": (ASSETS_DIR / "about.svg", render_about),
-        "pixel-avatar": (ASSETS_DIR / "pixel-avatar.svg", render_pixel_avatar),
+        "pixel-header": (
+            ASSETS_DIR / "pixel-header.svg",
+            lambda _cfg: render_section_header("03", "PIXEL_ART_CONSOLE", "PILLOW PORTRAIT · CSS STEPS()", t),
+        ),
+        "pixel-portrait": (ASSETS_DIR / "pixel-portrait.svg", render_pixel_portrait),
+        "pixel-console": (ASSETS_DIR / "pixel-console.svg", render_pixel_console),
         "experience": (ASSETS_DIR / "experience.svg", render_experience),
         "projects-header": (
             ASSETS_DIR / "projects-header.svg",
@@ -1495,8 +1711,12 @@ def write_all_assets(config: dict[str, Any], targets: list[str] | None = None, w
             raise ValueError(f"Unknown target '{name}'")
 
     if write_preview:
-        PREVIEW_PATH.write_text(render_preview_markdown(config), encoding="utf-8")
+        PREVIEW_PATH.write_text(render_dashboard_markdown(config, is_preview=True), encoding="utf-8")
         written.append(PREVIEW_PATH)
+
+    if write_readme:
+        README_PATH.write_text(render_dashboard_markdown(config, is_preview=False), encoding="utf-8")
+        written.append(README_PATH)
 
     return written
 
@@ -1505,7 +1725,9 @@ def main() -> None:
     all_choices = [
         "header",
         "about",
-        "pixel-avatar",
+        "pixel-header",
+        "pixel-portrait",
+        "pixel-console",
         "experience",
         "projects-header",
         "projects",
@@ -1524,13 +1746,31 @@ def main() -> None:
         help="Specific asset targets to build (defaults to all).",
     )
     parser.add_argument(
+        "--refresh-avatar",
+        action="store_true",
+        help="Re-download the GitHub avatar photograph to profile/avatar_source.png before generating.",
+    )
+    parser.add_argument(
         "--write-preview",
         action="store_true",
-        help="Write the assembled dashboard to PREVIEW.md (never modifies README.md).",
+        help="Write the assembled dashboard to PREVIEW.md.",
+    )
+    parser.add_argument(
+        "--write-readme",
+        action="store_true",
+        help="Write the assembled dashboard to README.md.",
     )
     args = parser.parse_args()
     config = load_config()
-    written = write_all_assets(config, targets=args.targets, write_preview=args.write_preview)
+    if args.refresh_avatar:
+        dest = refresh_avatar_source(config["identity"]["avatar_url"])
+        print(f"Downloaded {dest.relative_to(ROOT_DIR)}")
+    written = write_all_assets(
+        config,
+        targets=args.targets,
+        write_preview=args.write_preview,
+        write_readme=args.write_readme,
+    )
     for path in written:
         print(f"Generated {path.relative_to(ROOT_DIR)}")
 

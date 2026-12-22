@@ -11,7 +11,9 @@
 </div>
 
 <div align="center">
-  <img src="assets/pixel-avatar.svg" width="760" alt="Animated Pixel-Art Developer Console" />
+  <img src="assets/pixel-header.svg" width="760" alt="03 — Pixel Art Console" /><br />
+  <img src="assets/pixel-portrait.svg" width="296" alt="Pixel-Art Portrait of Md. Shahriar Rahman" />
+  <img src="assets/pixel-console.svg" width="456" alt="Pixel Art Console Telemetry and Equalizer" />
 </div>
 
 <div align="center">
