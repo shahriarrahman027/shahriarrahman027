@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 274" width="760" height="274" role="img" aria-label="Technology Stack — Applied vs Exploring">
+  <title>Technology Stack — Applied vs Exploring</title>
+  <desc>Tools applied in project repositories separated from domains currently under active exploration.</desc>
+  <rect x="1" y="1" width="758" height="272" rx="10" fill="#09090B" stroke="#292930" stroke-width="1.2" />
+  <rect x="2" y="2" width="756" height="34" rx="9" fill="#111114" />
+  <rect x="2" y="24" width="756" height="12" fill="#111114" />
+  <line x1="1" y1="36" x2="759" y2="36" stroke="#292930" stroke-width="1" />
+  <rect x="18" y="14" width="6" height="6" fill="#DC143C" />
+  <text x="32" y="21" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.09em">06 // TECHNOLOGY_STACK</text>
+  <text x="742" y="21" fill="#71717A" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="500" letter-spacing="0.08em" text-anchor="end">APPLIED VS EXPLORING</text>
+  <rect x="18" y="50" width="6" height="6" fill="#F4F4F5" shape-rendering="crispEdges" />
+  <text x="31" y="56" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.09em">USED IN PROJECTS</text>
+  <text x="742" y="56" fill="#71717A" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="400" text-anchor="end">LANGUAGES, LIBRARIES, AND PLATFORMS APPLIED ACROSS REPOSITORIES</text>
+  <rect x="16" y="68" width="356" height="56" rx="6" fill="#17171C" stroke="#292930" stroke-width="1" />
+  <text x="28" y="86" fill="#71717A" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="600" letter-spacing="0.09em">LANGUAGES &amp; CORE</text>
+  <rect x="28" y="94" width="26.0" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <text x="38" y="108.0" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="500">C</text>
+  <rect x="60.0" y="94" width="56.0" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <text x="70.0" y="108.0" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="500">Python</text>
+  <rect x="122.0" y="94" width="80.0" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <text x="132.0" y="108.0" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="500">TypeScript</text>
+  <rect x="388" y="68" width="356" height="56" rx="6" fill="#17171C" stroke="#292930" stroke-width="1" />
+  <text x="400" y="86" fill="#71717A" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="600" letter-spacing="0.09em">DATA &amp; ML</text>
+  <rect x="400" y="94" width="50.0" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <text x="410" y="108.0" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="500">NumPy</text>
+  <rect x="456.0" y="94" width="56.0" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <text x="466.0" y="108.0" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="500">Pandas</text>
+  <rect x="518.0" y="94" width="80.0" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <text x="528.0" y="108.0" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="500">Matplotlib</text>
+  <rect x="604.0" y="94" width="62.0" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <text x="614.0" y="108.0" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="500">Seaborn</text>
+  <rect x="400" y="122" width="92.0" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <text x="410" y="136.0" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="500">Scikit-learn</text>
+  <rect x="16" y="134" width="356" height="56" rx="6" fill="#17171C" stroke="#292930" stroke-width="1" />
+  <text x="28" y="152" fill="#71717A" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="600" letter-spacing="0.09em">WEB &amp; BACKEND</text>
+  <rect x="28" y="160" width="50.0" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <text x="38" y="174.0" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="500">React</text>
+  <rect x="84.0" y="160" width="62.0" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <text x="94.0" y="174.0" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="500">FastAPI</text>
+  <rect x="152.0" y="160" width="80.0" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <text x="162.0" y="174.0" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="500">PostgreSQL</text>
+  <rect x="388" y="134" width="356" height="56" rx="6" fill="#17171C" stroke="#292930" stroke-width="1" />
+  <text x="400" y="152" fill="#71717A" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="600" letter-spacing="0.09em">VERSION CONTROL</text>
+  <rect x="400" y="160" width="38.0" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <text x="410" y="174.0" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="500">Git</text>
+  <rect x="444.0" y="160" width="56.0" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <text x="454.0" y="174.0" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="500">GitHub</text>
+  <rect x="16" y="202" width="728" height="58" rx="6" fill="#111114" stroke="#292930" stroke-width="1" stroke-dasharray="4 3" />
+  <rect x="28" y="214" width="6" height="6" fill="#DC143C" shape-rendering="crispEdges" />
+  <text x="40" y="220" fill="#DC143C" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.09em">CURRENTLY EXPLORING</text>
+  <text x="732" y="220" fill="#71717A" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="400" text-anchor="end">RESEARCH DIRECTIONS AND AREAS UNDER ACTIVE STUDY</text>
+  <rect x="28" y="229" width="108.6" height="22" rx="4" fill="#17171C" stroke="#7A0E24" stroke-width="1" />
+  <rect x="36" y="237.5" width="5" height="5" fill="#DC143C" shape-rendering="crispEdges" />
+  <text x="46" y="243.5" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="500">Deep Learning</text>
+  <rect x="144.6" y="229" width="195.4" height="22" rx="4" fill="#17171C" stroke="#7A0E24" stroke-width="1" />
+  <rect x="152.6" y="237.5" width="5" height="5" fill="#DC143C" shape-rendering="crispEdges" />
+  <text x="162.6" y="243.5" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="500">Natural Language Processing</text>
+  <rect x="348.0" y="229" width="121.0" height="22" rx="4" fill="#17171C" stroke="#7A0E24" stroke-width="1" />
+  <rect x="356.0" y="237.5" width="5" height="5" fill="#DC143C" shape-rendering="crispEdges" />
+  <text x="366.0" y="243.5" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="500">Computer Vision</text>
+  <rect x="477.0" y="229" width="170.6" height="22" rx="4" fill="#17171C" stroke="#7A0E24" stroke-width="1" />
+  <rect x="485.0" y="237.5" width="5" height="5" fill="#DC143C" shape-rendering="crispEdges" />
+  <text x="495.0" y="243.5" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="500">AI Engineering &amp; Agents</text>
+</svg>

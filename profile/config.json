@@ -5,13 +5,40 @@
     "username": "shahriarrahman027",
     "tagline": "CSE UNDERGRADUATE / AI & ML EXPLORER / BUILDER",
     "affiliation": "Daffodil International University, Bangladesh",
-    "short_affiliation": "DIU · CSE",
+    "header_subtitle": "DAFFODIL INT'L UNIV  ·  CSE UNDERGRADUATE",
     "location": "Dhaka, Bangladesh",
     "system_tag": "SYS // PROFILE_027 · DHAKA_BD",
     "avatar_url": "https://github.com/shahriarrahman027.png",
     "profile_url": "https://github.com/shahriarrahman027",
     "repo_url": "https://github.com/shahriarrahman027/shahriarrahman027",
     "aspirations": "AI Engineer · Researcher · Writer · Filmmaker",
+    "telemetry_rows": [
+      { "key": "ORG", "value": "SynitySoft · Haalkhata", "highlight": false },
+      { "key": "FOCUS", "value": "AI / ML / NLP / CV", "highlight": false },
+      { "key": "CRAFT", "value": "Writing · Film · Story", "highlight": false },
+      { "key": "MODE", "value": "Building & Exploring", "highlight": true }
+    ],
+    "about": {
+      "engineering_title": "ENGINEERING & AI EXPLORATION",
+      "engineering_lines": [
+        "CSE undergraduate at Daffodil International University, Bangladesh,",
+        "building practical software while exploring Artificial Intelligence,",
+        "Machine Learning, Deep Learning, NLP, and Computer Vision.",
+        "Focused on Python development, clean engineering, and research."
+      ],
+      "creative_title": "CREATIVE IDENTITY & DIRECTION",
+      "creative_lines": [
+        "Alongside code and models, I write stories and explore filmmaking",
+        "— treating software and visual narrative as connected crafts.",
+        "Growing step by step toward AI engineering, research, and cinema."
+      ],
+      "tags": [
+        "AI & Machine Learning",
+        "Deep Learning · NLP · CV",
+        "Python & Software Engineering",
+        "Research · Writing · Filmmaking"
+      ]
+    },
     "interests": {
       "technical": [
         "Artificial Intelligence",
@@ -49,12 +76,14 @@
     {
       "id": "01",
       "organization": "SynitySoft",
-      "role": "Co-Founder & Board Director"
+      "role": "Co-Founder & Board Director",
+      "scope": "Organization · SynitySoft"
     },
     {
       "id": "02",
       "organization": "Haalkhata",
-      "role": "Backend, AI & Production Engineer"
+      "role": "Backend, AI & Production Engineer",
+      "scope": "Project · Haalkhata"
     }
   ],
   "projects": [
@@ -129,7 +158,7 @@
       "groups": [
         {
           "title": "LANGUAGES & CORE",
-          "items": ["Python", "C", "TypeScript"]
+          "items": ["C", "Python", "TypeScript"]
         },
         {
           "title": "DATA & ML",
@@ -155,6 +184,12 @@
         "AI Engineering & Agents"
       ]
     }
+  },
+  "stats_services": {
+    "github_stats": "https://github-stats-extended.vercel.app/api?username=shahriarrahman027&show_icons=true&include_all_commits=true&rank_icon=github&bg_color=17171C&border_color=292930&title_color=F4F4F5&text_color=A1A1AA&icon_color=DC143C&ring_color=DC143C&border_radius=8",
+    "top_langs": "https://github-stats-extended.vercel.app/api/top-langs/?username=shahriarrahman027&layout=compact&bg_color=17171C&border_color=292930&title_color=F4F4F5&text_color=A1A1AA&border_radius=8",
+    "streak": "https://streak-stats.demolab.com/?user=shahriarrahman027&background=17171C&border=292930&stroke=292930&ring=DC143C&fire=DC143C&currStreakNum=F4F4F5&sideNums=F4F4F5&currStreakLabel=DC143C&sideLabels=A1A1AA&dates=71717A&border_radius=8",
+    "activity_graph": "https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=shahriarrahman027&bg_color=17171C&color=A1A1AA&line=DC143C&point=F4F4F5&area=true&area_color=DC143C&hide_border=false&border_color=292930&title_color=F4F4F5&radius=8"
   },
   "contacts": [
     {

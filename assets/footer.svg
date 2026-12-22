@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 74" width="760" height="74" role="img" aria-label="Footer — Md. Shahriar Rahman">
+  <title>Footer — Md. Shahriar Rahman</title>
+  <desc>SHAHRIAR dashboard footer</desc>
+  <style>
+@keyframes footerScan {
+      0% { transform: translateX(0px); opacity: 0.35; }
+      50% { opacity: 1; }
+      100% { transform: translateX(520px); opacity: 0.35; }
+    }
+    .footer-scan { animation: footerScan 6s ease-in-out infinite alternate; }
+  </style>
+  <rect x="1" y="1" width="758" height="72" rx="9" fill="#09090B" stroke="#292930" stroke-width="1.2" />
+  <rect x="24" y="14" width="712" height="2" rx="1" fill="#292930" />
+  <rect x="24" y="14" width="192" height="2" rx="1" fill="#DC143C" class="footer-scan" />
+  <text x="24" y="40" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.07em">SHAHRIAR  //  AI ENGINEER · RESEARCHER · WRITER · FILMMAKER</text>
+  <text x="736" y="40" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="500" text-anchor="end">DAFFODIL INTERNATIONAL UNIVERSITY, BANGLADESH</text>
+  <text x="24" y="58" fill="#71717A" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="400" letter-spacing="0.06em">@shahriarrahman027  ·  BUILT WITH CUSTOM SVG &amp; PYTHON</text>
+  <text x="736" y="58" fill="#DC143C" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="600" text-anchor="end">END_OF_STREAM // 027</text>
+</svg>

@@ -1,4 +1,4 @@
-"""Validation suite for generated SVGs, config integrity, and README links."""
+"""Validation suite for generated SVGs, config integrity, and Markdown links."""
 
 from __future__ import annotations
 
@@ -20,6 +20,8 @@ DISALLOWED_TAGS = {"script", "foreignobject", "iframe", "object", "embed"}
 EXTERNAL_URL_RE = re.compile(r"https?://", re.IGNORECASE)
 AT_IMPORT_RE = re.compile(r"@import\b", re.IGNORECASE)
 IMG_SRC_RE = re.compile(r"""(?:!\[[^\]]*\]\(([^)]+)\)|<img[^>]+src=["']([^"']+)["'])""")
+HREF_RE = re.compile(r"""<a[^>]+href=["']([^"']+)["']""")
+UNSAFE_MD_RE = re.compile(r"""(?:<script\b|<iframe\b|\sstyle=["'])""", re.IGNORECASE)
 
 
 def strip_ns(tag: str) -> str:
@@ -84,11 +86,18 @@ def validate_config(config_path: Path = CONFIG_PATH) -> list[str]:
     if len(data.get("projects", [])) != 7 or actual_projects != required_projects:
         errors.append("config.json: Must contain the exact 7 featured project URLs")
 
-    if len(data.get("experience", [])) != 2:
-        errors.append("config.json: Must contain exactly 2 experience entries")
+    experience = data.get("experience", [])
+    if len(experience) != 2 or {e.get("organization") for e in experience} != {"SynitySoft", "Haalkhata"}:
+        errors.append("config.json: Must contain exact SynitySoft and Haalkhata experience entries")
 
-    if len(data.get("contacts", [])) != 4:
-        errors.append("config.json: Must contain all 4 contact entries")
+    contacts = data.get("contacts", [])
+    if len(contacts) != 4 or {c.get("id") for c in contacts} != {"github", "linkedin", "email", "portfolio"}:
+        errors.append("config.json: Must contain all 4 contact entries (github, linkedin, email, portfolio)")
+
+    for contact in contacts:
+        url = contact.get("url", "")
+        if not (url.startswith("https://") or url.startswith("mailto:")):
+            errors.append(f"config.json: Invalid contact URL '{url}'")
 
     tech = data.get("tech_stack", {})
     if "used_in_projects" not in tech or "currently_exploring" not in tech:
@@ -97,17 +106,30 @@ def validate_config(config_path: Path = CONFIG_PATH) -> list[str]:
     return errors
 
 
-def validate_readme_assets(readme_path: Path = README_PATH) -> list[str]:
-    """Verify relative image paths referenced in README.md exist on disk."""
+def validate_markdown_file(md_path: Path) -> list[str]:
+    """Verify relative image paths, anchor URLs, and GitHub HTML safety in Markdown."""
     errors: list[str] = []
-    content = readme_path.read_text(encoding="utf-8")
+    if not md_path.exists():
+        return [f"{md_path.name}: File does not exist"]
+
+    content = md_path.read_text(encoding="utf-8")
+    label = md_path.name
+
+    if UNSAFE_MD_RE.search(content):
+        errors.append(f"{label}: Contains HTML stripped by GitHub (<script>, <iframe>, or style=)")
+
     for md_src, html_src in IMG_SRC_RE.findall(content):
         src = (md_src or html_src).strip()
         if not src or EXTERNAL_URL_RE.match(src):
             continue
         resolved = ROOT_DIR / src
         if not resolved.exists():
-            errors.append(f"README.md: Missing referenced local asset '{src}'")
+            errors.append(f"{label}: Missing referenced local asset '{src}'")
+
+    for href in HREF_RE.findall(content):
+        if not (href.startswith("https://") or href.startswith("mailto:")):
+            errors.append(f"{label}: Non-HTTPS/mailto href '{href}'")
+
     return errors
 
 
@@ -121,7 +143,7 @@ def main() -> int:
     parser.add_argument(
         "--markdown",
         type=Path,
-        help="Validate relative image paths inside a specific Markdown file (e.g., PREVIEW.md).",
+        help="Validate relative image paths and links inside a specific Markdown file (e.g., PREVIEW.md).",
     )
     args = parser.parse_args()
 
@@ -135,11 +157,11 @@ def main() -> int:
         errors.extend(validate_svg_file(svg_file))
 
     if args.check_readme:
-        errors.extend(validate_readme_assets(README_PATH))
+        errors.extend(validate_markdown_file(README_PATH))
 
     if args.markdown:
         md_path = args.markdown if args.markdown.is_absolute() else ROOT_DIR / args.markdown
-        errors.extend(validate_readme_assets(md_path))
+        errors.extend(validate_markdown_file(md_path))
 
     if errors:
         print("Validation FAILED:", file=sys.stderr)

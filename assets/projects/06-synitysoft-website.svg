@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 192" width="376" height="192" role="img" aria-label="SynitySoft Website — Software &amp; Technology">
+  <title>SynitySoft Website — Software &amp; Technology</title>
+  <desc>Official SynitySoft website.</desc>
+  <rect x="1" y="1" width="374" height="190" rx="8" fill="#17171C" stroke="#292930" stroke-width="1.2" />
+  <rect x="1" y="14" width="3.5" height="164" fill="#DC143C" />
+  <text x="18" y="26" fill="#DC143C" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.10em">PRJ // 06</text>
+  <text x="360" y="26" fill="#71717A" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="500" text-anchor="end">SOFTWARE &amp; TECHNOLOGY</text>
+  <line x1="16" y1="36" x2="360" y2="36" stroke="#292930" stroke-width="1" />
+  <text x="18" y="61" fill="#F4F4F5" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">SynitySoft Website</text>
+  <text x="18" y="83" fill="#A1A1AA" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400">Official SynitySoft website.</text>
+  <rect x="18" y="128" width="61.3" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <text x="28" y="142.0" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="500">Next.js</text>
+  <rect x="85.3" y="128" width="49.5" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <text x="95.3" y="142.0" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="500">React</text>
+  <rect x="140.8" y="128" width="79.0" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <text x="150.8" y="142.0" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="500">TypeScript</text>
+  <rect x="225.8" y="128" width="90.8" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <text x="235.8" y="142.0" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="500">Tailwind CSS</text>
+  <rect x="18" y="155" width="96.7" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <text x="28" y="169.0" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="500">Framer Motion</text>
+  <text x="360" y="176" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.06em" text-anchor="end">GITHUB REPO -&gt;</text>
+</svg>

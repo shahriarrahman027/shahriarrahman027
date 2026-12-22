@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 160" width="760" height="160" role="img" aria-label="Haalkhata — AI-powered Retail &amp; Backend Systems">
+  <title>Haalkhata — AI-powered Retail &amp; Backend Systems</title>
+  <desc>An AI-powered digital ledger and grocery retail operating system designed for neighborhood grocers in Bangladesh.</desc>
+  <rect x="1" y="1" width="758" height="158" rx="8" fill="#17171C" stroke="#292930" stroke-width="1.2" />
+  <rect x="1" y="14" width="3.5" height="132" fill="#DC143C" />
+  <text x="18" y="26" fill="#DC143C" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.10em">PRJ // 07</text>
+  <text x="744" y="26" fill="#71717A" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="500" text-anchor="end">AI-POWERED RETAIL &amp; BACKEND SYSTEMS</text>
+  <line x1="16" y1="36" x2="744" y2="36" stroke="#292930" stroke-width="1" />
+  <text x="18" y="61" fill="#F4F4F5" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">Haalkhata</text>
+  <text x="18" y="83" fill="#A1A1AA" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400">An AI-powered digital ledger and grocery retail operating system designed for</text>
+  <text x="18" y="100" fill="#A1A1AA" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400">neighborhood grocers in Bangladesh.</text>
+  <rect x="18" y="122" width="49.5" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <text x="28" y="136.0" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="500">React</text>
+  <rect x="73.5" y="122" width="79.0" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <text x="83.5" y="136.0" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="500">TypeScript</text>
+  <rect x="158.5" y="122" width="61.3" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <text x="168.5" y="136.0" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="500">FastAPI</text>
+  <rect x="225.8" y="122" width="90.8" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <text x="235.8" y="136.0" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="500">scikit-learn</text>
+  <rect x="322.6" y="122" width="96.7" height="21" rx="4" fill="#111114" stroke="#292930" stroke-width="1" />
+  <text x="332.6" y="136.0" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="500">Google Gemini</text>
+  <text x="744" y="144" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.06em" text-anchor="end">GITHUB REPO -&gt;</text>
+</svg>

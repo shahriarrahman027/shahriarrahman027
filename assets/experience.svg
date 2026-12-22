@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 152" width="760" height="152" role="img" aria-label="Professional Experience — SynitySoft &amp; Haalkhata">
+  <title>Professional Experience — SynitySoft &amp; Haalkhata</title>
+  <desc>Co-Founder &amp; Board Director at SynitySoft; Backend, AI &amp; Production Engineer at Haalkhata.</desc>
+  <rect x="1" y="1" width="758" height="150" rx="10" fill="#09090B" stroke="#292930" stroke-width="1.2" />
+  <rect x="2" y="2" width="756" height="34" rx="9" fill="#111114" />
+  <rect x="2" y="24" width="756" height="12" fill="#111114" />
+  <line x1="1" y1="36" x2="759" y2="36" stroke="#292930" stroke-width="1" />
+  <rect x="18" y="14" width="6" height="6" fill="#DC143C" />
+  <text x="32" y="21" fill="#F4F4F5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.09em">04 // EXPERIENCE</text>
+  <text x="742" y="21" fill="#71717A" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="500" letter-spacing="0.08em" text-anchor="end">ROLES &amp; ORGANIZATIONS</text>
+  <rect x="16" y="50" width="356" height="86" rx="6" fill="#17171C" stroke="#292930" stroke-width="1" />
+  <rect x="16" y="64" width="3" height="58" fill="#DC143C" />
+  <text x="34" y="75" fill="#DC143C" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.10em">ROLE // 01</text>
+  <text x="356" y="75" fill="#71717A" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="500" text-anchor="end">ORGANIZATION · SYNITYSOFT</text>
+  <text x="34" y="100" fill="#F4F4F5" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">SynitySoft</text>
+  <text x="34" y="121" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500">Co-Founder &amp; Board Director</text>
+  <rect x="388" y="50" width="356" height="86" rx="6" fill="#17171C" stroke="#292930" stroke-width="1" />
+  <rect x="388" y="64" width="3" height="58" fill="#DC143C" />
+  <text x="406" y="75" fill="#DC143C" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.10em">ROLE // 02</text>
+  <text x="728" y="75" fill="#71717A" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="500" text-anchor="end">PROJECT · HAALKHATA</text>
+  <text x="406" y="100" fill="#F4F4F5" font-family="&#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">Haalkhata</text>
+  <text x="406" y="121" fill="#A1A1AA" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500">Backend, AI &amp; Production Engineer</text>
+</svg>
