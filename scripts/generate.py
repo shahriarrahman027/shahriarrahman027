@@ -953,16 +953,15 @@ def compile_rgb_matrix(
     return rects
 
 
-def render_pixel_portrait(config: dict[str, Any]) -> str:
-    """Section 03A: Standalone Pillow-Generated Animated Pixel Portrait (assets/pixel-portrait.svg)."""
+def _build_portrait_svg(config: dict[str, Any], *, show_topbar: bool) -> str:
+    """Shared animated Pillow-portrait SVG renderer for console and top avatar badge."""
     t = Theme.from_dict(config["theme"])
     grid, meta = build_portrait_pixel_data()
     grid_size = meta["grid_size"]
 
-    width, height = 296, 296
-    px = 4  # 60 * 4 = 240x240 crisp pixel grid inside 296x296 frame
-    sprite_x = 28
-    sprite_y = 44
+    px = 4  # 60 * 4 = 240x240 crisp pixel grid
+    width, height = (296, 296) if show_topbar else (256, 256)
+    sprite_x, sprite_y = (28, 42) if show_topbar else (8, 8)
 
     lx = meta["left_eye_x"]
     rx = meta["right_eye_x"]
@@ -996,39 +995,41 @@ def render_pixel_portrait(config: dict[str, Any]) -> str:
 
     elements: list[str] = [
         dot_grid_defs("portraitBgGrid", 16, 16, t.grid_dot, radius=0.8),
-        el("rect", x=1, y=1, width=width - 2, height=height - 2, rx=10, fill=t.bg_primary, stroke=t.border, stroke_width=1.2),
-        # Top compact portrait bezel bar
-        el("rect", x=2, y=2, width=width - 4, height=30, rx=9, fill=t.bg_secondary),
-        el("rect", x=2, y=20, width=width - 4, height=12, fill=t.bg_secondary),
-        el("line", x1=1, y1=32, x2=width - 1, y2=32, stroke=t.border, stroke_width=1),
-        el("rect", x=14, y=14, width=6, height=6, fill=t.accent, shape_rendering="crispEdges", css_class="rec-dot"),
-        text_el(26, 20, f"PORTRAIT // {grid_size}x{grid_size}", fill=t.text_primary, font_family=t.font_mono, font_size=10, font_weight=700, letter_spacing="0.08em"),
-        text_el(width - 14, 20, f"{meta['unique_colors']}C · LIVE", fill=t.accent, font_family=t.font_mono, font_size=9.5, font_weight=600, text_anchor="end"),
-        # Inset dark pixel viewport
-        el("rect", x=14, y=40, width=width - 28, height=244, rx=6, fill=t.bg_primary, stroke=t.border, stroke_width=1),
-        el("rect", x=15, y=41, width=width - 30, height=242, fill="url(#portraitBgGrid)"),
+        el("rect", x=1, y=1, width=width - 2, height=height - 2, rx=10 if show_topbar else 8, fill=t.bg_primary, stroke=t.border, stroke_width=1.4),
     ]
 
-    # Subtle crimson studio corner motes inside viewport
-    for mx, my, mfill, mdelay in [
-        (24, 52, t.accent, "0.0s"),
-        (264, 58, t.accent_muted, "0.8s"),
-        (260, 260, t.accent, "1.6s"),
-        (24, 252, t.border, "1.1s"),
-    ]:
-        elements.append(
-            el(
-                "rect",
-                x=mx,
-                y=my,
-                width=px,
-                height=px,
-                fill=mfill,
-                shape_rendering="crispEdges",
-                css_class="mote",
-                style=f"animation-delay: {mdelay};",
+    if show_topbar:
+        elements.extend([
+            el("rect", x=2, y=2, width=width - 4, height=30, rx=9, fill=t.bg_secondary),
+            el("rect", x=2, y=20, width=width - 4, height=12, fill=t.bg_secondary),
+            el("line", x1=1, y1=32, x2=width - 1, y2=32, stroke=t.border, stroke_width=1),
+            el("rect", x=14, y=14, width=6, height=6, fill=t.accent, shape_rendering="crispEdges", css_class="rec-dot"),
+            text_el(26, 20, f"PORTRAIT // {grid_size}x{grid_size}", fill=t.text_primary, font_family=t.font_mono, font_size=10, font_weight=700, letter_spacing="0.08em"),
+            text_el(width - 14, 20, f"{meta['unique_colors']}C · LIVE", fill=t.accent, font_family=t.font_mono, font_size=9.5, font_weight=600, text_anchor="end"),
+            el("rect", x=14, y=40, width=width - 28, height=244, rx=6, fill=t.bg_primary, stroke=t.border, stroke_width=1),
+            el("rect", x=15, y=41, width=width - 30, height=242, fill="url(#portraitBgGrid)"),
+        ])
+        for mx, my, mfill, mdelay in [
+            (24, 52, t.accent, "0.0s"),
+            (264, 58, t.accent_muted, "0.8s"),
+            (260, 260, t.accent, "1.6s"),
+            (24, 252, t.border, "1.1s"),
+        ]:
+            elements.append(
+                el(
+                    "rect",
+                    x=mx,
+                    y=my,
+                    width=px,
+                    height=px,
+                    fill=mfill,
+                    shape_rendering="crispEdges",
+                    css_class="mote",
+                    style=f"animation-delay: {mdelay};",
+                )
             )
-        )
+    else:
+        elements.append(el("rect", x=6, y=6, width=width - 12, height=height - 12, rx=4, fill="url(#portraitBgGrid)"))
 
     # Compile quantized real photograph pixel spans
     elements.extend(compile_rgb_matrix(grid, sprite_x, sprite_y, px))
@@ -1055,9 +1056,11 @@ def render_pixel_portrait(config: dict[str, Any]) -> str:
     ]
     elements.append(el("g", "".join(blink_nodes), css_class="eye-blink"))
 
-    # Crimson framing corners and subtle bottom crimson studio rule
-    elements.extend(corner_brackets(18, 44, width - 36, 236, 7, t.accent, 1.3))
-    elements.append(el("rect", x=14, y=282, width=width - 28, height=2, fill=t.accent_muted))
+    if show_topbar:
+        elements.extend(corner_brackets(18, 44, width - 36, 236, 7, t.accent, 1.3))
+        elements.append(el("rect", x=14, y=282, width=width - 28, height=2, fill=t.accent_muted))
+    else:
+        elements.extend(corner_brackets(8, 8, width - 16, height - 16, 10, t.accent, 2.2))
 
     return svg_document(
         width=width,
@@ -1067,6 +1070,16 @@ def render_pixel_portrait(config: dict[str, Any]) -> str:
         styles=styles,
         body=elements,
     )
+
+
+def render_pixel_portrait(config: dict[str, Any]) -> str:
+    """Section 03A: Framed Pixel-Art Portrait Console Viewport (assets/pixel-portrait.svg)."""
+    return _build_portrait_svg(config, show_topbar=True)
+
+
+def render_pixel_avatar_badge(config: dict[str, Any]) -> str:
+    """Section 01: Clean Square Pixel-Art Header Avatar (assets/pixel-avatar.svg)."""
+    return _build_portrait_svg(config, show_topbar=False)
 
 
 def render_pixel_console(config: dict[str, Any]) -> str:
@@ -1600,7 +1613,7 @@ def render_dashboard_markdown(config: dict[str, Any], *, is_preview: bool) -> st
         header_comment,
         '<div align="center">',
         f'  <a href="{identity["profile_url"]}">',
-        f'    <img src="{identity["avatar_url"]}" width="84" height="84" alt="{escape(identity["name"], quote=True)}" />',
+        f'    <img src="assets/pixel-avatar.svg" width="92" height="92" alt="{escape(identity["name"], quote=True)} — Pixel Portrait" />',
         "  </a><br />",
         f'  <img src="assets/header.svg" width="760" alt="{escape(identity["display_name"], quote=True)} — {escape(identity["tagline"], quote=True)}" />',
         "</div>",
@@ -1666,6 +1679,7 @@ def write_all_assets(
             ASSETS_DIR / "pixel-header.svg",
             lambda _cfg: render_section_header("03", "PIXEL_ART_CONSOLE", "PILLOW PORTRAIT · CSS STEPS()", t),
         ),
+        "pixel-avatar": (ASSETS_DIR / "pixel-avatar.svg", render_pixel_avatar_badge),
         "pixel-portrait": (ASSETS_DIR / "pixel-portrait.svg", render_pixel_portrait),
         "pixel-console": (ASSETS_DIR / "pixel-console.svg", render_pixel_console),
         "experience": (ASSETS_DIR / "experience.svg", render_experience),
@@ -1725,6 +1739,7 @@ def main() -> None:
     all_choices = [
         "header",
         "about",
+        "pixel-avatar",
         "pixel-header",
         "pixel-portrait",
         "pixel-console",

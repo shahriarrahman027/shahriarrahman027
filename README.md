@@ -1,7 +1,7 @@
 <!-- GitHub Profile Dashboard — built with custom SVGs and scripts/generate.py -->
 <div align="center">
   <a href="https://github.com/shahriarrahman027">
-    <img src="https://github.com/shahriarrahman027.png" width="84" height="84" alt="Md. Shahriar Rahman" />
+    <img src="assets/pixel-avatar.svg" width="92" height="92" alt="Md. Shahriar Rahman — Pixel Portrait" />
   </a><br />
   <img src="assets/header.svg" width="760" alt="SHAHRIAR — CSE UNDERGRADUATE / AI &amp; ML EXPLORER / BUILDER" />
 </div>
