@@ -44,12 +44,12 @@ def load_config(path: Path = CONFIG_PATH) -> dict[str, Any]:
 
 
 def svg_attrs(attrs: dict[str, Any]) -> str:
-    """Format XML attributes cleanly, converting underscores to hyphens."""
+    """Format XML attributes cleanly, converting Python-safe names to SVG attributes."""
     parts: list[str] = []
     for key, value in attrs.items():
         if value is None:
             continue
-        attr_name = key.replace("_", "-")
+        attr_name = "class" if key == "css_class" else key.replace("_", "-")
         parts.append(f'{attr_name}="{escape(str(value), quote=True)}"')
     return " ".join(parts)
 
@@ -122,24 +122,24 @@ def corner_brackets(
     ]
 
 
-def dot_matrix(
-    x_start: int,
-    y_start: int,
-    cols: int,
-    rows: int,
+def dot_grid_defs(
+    pattern_id: str,
     step_x: int,
     step_y: int,
     fill: str,
-    radius: float = 1.0,
-) -> list[str]:
-    """Render a subtle engineering dot matrix background."""
-    dots: list[str] = []
-    for row in range(rows):
-        cy = y_start + row * step_y
-        for col in range(cols):
-            cx = x_start + col * step_x
-            dots.append(el("circle", cx=cx, cy=cy, r=radius, fill=fill))
-    return dots
+    radius: float = 0.9,
+) -> str:
+    """Define a lightweight repeating SVG dot-grid pattern."""
+    dot = el("circle", cx=step_x / 2, cy=step_y / 2, r=radius, fill=fill)
+    pattern = el(
+        "pattern",
+        dot,
+        id=pattern_id,
+        width=step_x,
+        height=step_y,
+        patternUnits="userSpaceOnUse",
+    )
+    return el("defs", pattern)
 
 
 def svg_document(
@@ -193,21 +193,19 @@ def render_header(config: dict[str, Any]) -> str:
       50%, 100% {{ opacity: 0; }}
     }}
     @keyframes pxWaveA {{
-      0%, 100% {{ fill: {t.border}; }}
-      25% {{ fill: {t.accent_muted}; }}
-      50% {{ fill: {t.accent}; }}
-      75% {{ fill: {t.accent_muted}; }}
+      0%, 100% {{ fill: {t.accent}; }}
+      30% {{ fill: {t.accent_muted}; }}
+      65% {{ fill: {t.border}; }}
     }}
     @keyframes pxWaveB {{
-      0%, 100% {{ fill: {t.accent_muted}; }}
-      35% {{ fill: {t.border}; }}
-      70% {{ fill: {t.accent}; }}
+      0%, 100% {{ fill: {t.border}; }}
+      35% {{ fill: {t.accent}; }}
+      70% {{ fill: {t.accent_muted}; }}
     }}
     @keyframes pxWaveC {{
-      0%, 100% {{ fill: {t.grid_dot}; }}
-      40% {{ fill: {t.accent_muted}; }}
-      60% {{ fill: {t.text_primary}; }}
-      80% {{ fill: {t.border}; }}
+      0%, 100% {{ fill: {t.accent_muted}; }}
+      40% {{ fill: {t.text_primary}; }}
+      75% {{ fill: {t.border}; }}
     }}
     .status-dot {{
       animation: pulseDot 2.4s ease-in-out infinite;
@@ -234,7 +232,8 @@ def render_header(config: dict[str, Any]) -> str:
 
     elements: list[str] = []
 
-    # Primary panel canvas and subtle engineering dot grid
+    # Primary panel canvas and subtle engineering dot grid pattern
+    elements.append(dot_grid_defs("headerDotGrid", 28, 20, t.grid_dot, radius=0.9))
     elements.append(
         el(
             "rect",
@@ -248,7 +247,16 @@ def render_header(config: dict[str, Any]) -> str:
             stroke_width=1.2,
         )
     )
-    elements.extend(dot_matrix(28, 56, 26, 7, 28, 20, t.grid_dot, radius=0.9))
+    elements.append(
+        el(
+            "rect",
+            x=14,
+            y=46,
+            width=width - 28,
+            height=136,
+            fill="url(#headerDotGrid)",
+        )
+    )
 
     # Top bar container
     elements.append(
@@ -284,15 +292,37 @@ def render_header(config: dict[str, Any]) -> str:
         )
     )
 
-    # Top-center avatar docking marker (connects visually to live avatar in README)
+    # Top-center avatar docking cradle (connects visually to live avatar in README)
     elements.append(
         el(
             "rect",
-            x=348,
+            x=336,
             y=1,
-            width=64,
+            width=88,
             height=3,
             fill=t.accent,
+        )
+    )
+    elements.append(
+        el(
+            "line",
+            x1=336,
+            y1=1,
+            x2=336,
+            y2=7,
+            stroke=t.accent,
+            stroke_width=1.4,
+        )
+    )
+    elements.append(
+        el(
+            "line",
+            x1=424,
+            y1=1,
+            x2=424,
+            y2=7,
+            stroke=t.accent,
+            stroke_width=1.4,
         )
     )
 
@@ -335,7 +365,7 @@ def render_header(config: dict[str, Any]) -> str:
         text_el(
             width - 24,
             24,
-            f"{identity['short_affiliation']}  //  AI · ML · WRITING · FILM",
+            "DAFFODIL INT'L UNIV  ·  CSE UNDERGRADUATE",
             fill=t.text_subtle,
             font_family=t.font_mono,
             font_size=10,
@@ -346,8 +376,23 @@ def render_header(config: dict[str, Any]) -> str:
     )
 
     # Tactical crimson + zinc corner accents inside main hero zone
-    elements.extend(corner_brackets(14, 48, width - 28, 134, 8, t.border, 1.1))
-    elements.extend(corner_brackets(14, 48, 18, 18, 6, t.accent, 1.4)[:1])
+    elements.extend(corner_brackets(14, 48, width - 28, 132, 8, t.border, 1.1))
+    elements.append(corner_brackets(14, 48, width - 28, 132, 8, t.accent, 1.4)[0])
+    elements.append(corner_brackets(14, 48, width - 28, 132, 8, t.accent, 1.4)[3])
+
+    # Vertical architectural separator between identity block and telemetry card
+    elements.append(
+        el(
+            "line",
+            x1=478,
+            y1=54,
+            x2=478,
+            y2=174,
+            stroke=t.border,
+            stroke_width=1,
+            stroke_dasharray="3 4",
+        )
+    )
 
     # Left hero identity block
     elements.append(el("rect", x=28, y=62, width=7, height=7, fill=t.accent))
@@ -388,7 +433,7 @@ def render_header(config: dict[str, Any]) -> str:
         )
     )
 
-    # Animated crimson accent line
+    # Animated crimson accent line aligned to hero typography width
     elements.append(
         el(
             "line",
@@ -497,7 +542,7 @@ def render_header(config: dict[str, Any]) -> str:
     rows = [
         ("ORG", "SynitySoft · Haalkhata"),
         ("FOCUS", "AI / ML / NLP / CV"),
-        ("CRAFT", "Writing · Storytelling"),
+        ("CRAFT", "Writing · Film · Story"),
         ("MODE", "Building & Exploring"),
     ]
     for idx, (key, val) in enumerate(rows):
@@ -514,24 +559,29 @@ def render_header(config: dict[str, Any]) -> str:
                 letter_spacing="0.08em",
             )
         )
-        if idx == 3:
-            elements.append(
-                f'<text x="{panel_x + 60}" y="{ry}" fill="{t.text_primary}" '
-                f'font-family="{escape(t.font_mono, quote=True)}" font-size="9.6" font-weight="500">'
-                f'{escape(val)}<tspan class="cursor-blink" fill="{t.accent}" font-weight="700"> _</tspan></text>'
+        elements.append(
+            text_el(
+                panel_x + 60,
+                ry,
+                val,
+                fill=t.text_primary if idx == 3 else t.text_muted,
+                font_family=t.font_mono,
+                font_size=9.6,
+                font_weight=500,
             )
-        else:
-            elements.append(
-                text_el(
-                    panel_x + 60,
-                    ry,
-                    val,
-                    fill=t.text_muted,
-                    font_family=t.font_mono,
-                    font_size=9.6,
-                    font_weight=500,
-                )
-            )
+        )
+    elements.append(
+        el(
+            "rect",
+            x=panel_x + 190,
+            y=panel_y + 101,
+            width=5.5,
+            height=9.5,
+            fill=t.accent,
+            shape_rendering="crispEdges",
+            css_class="cursor-blink",
+        )
+    )
 
     # Bottom footer bar inside header
     elements.append(

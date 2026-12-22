@@ -50,6 +50,8 @@ def validate_svg_file(svg_path: Path) -> list[str]:
 
         for attr_name, attr_val in elem.attrib.items():
             lower_attr = strip_ns(attr_name)
+            if lower_attr == "css-class":
+                errors.append(f"{svg_path.name}: Invalid attribute 'css-class' (expected 'class')")
             if lower_attr.startswith("on"):
                 errors.append(f"{svg_path.name}: Disallowed event handler '{attr_name}'")
             if lower_attr in {"href", "src"} and EXTERNAL_URL_RE.search(attr_val):
