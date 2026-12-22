@@ -1,0 +1,185 @@
+{
+  "identity": {
+    "name": "Md. Shahriar Rahman",
+    "display_name": "SHAHRIAR",
+    "username": "shahriarrahman027",
+    "tagline": "CSE UNDERGRADUATE / AI & ML EXPLORER / BUILDER",
+    "affiliation": "Daffodil International University, Bangladesh",
+    "short_affiliation": "DIU · CSE",
+    "location": "Dhaka, Bangladesh",
+    "system_tag": "SYS // PROFILE_027 · DHAKA_BD",
+    "avatar_url": "https://github.com/shahriarrahman027.png",
+    "profile_url": "https://github.com/shahriarrahman027",
+    "repo_url": "https://github.com/shahriarrahman027/shahriarrahman027",
+    "aspirations": "AI Engineer · Researcher · Writer · Filmmaker",
+    "interests": {
+      "technical": [
+        "Artificial Intelligence",
+        "Machine Learning",
+        "Deep Learning",
+        "Natural Language Processing",
+        "Computer Vision",
+        "Python Development",
+        "Software Engineering",
+        "Research & Innovation"
+      ],
+      "creative": [
+        "Creative Writing",
+        "Storytelling",
+        "Filmmaking"
+      ]
+    }
+  },
+  "theme": {
+    "bg_primary": "#09090B",
+    "bg_secondary": "#111114",
+    "bg_card": "#17171C",
+    "accent": "#DC143C",
+    "accent_muted": "#7A0E24",
+    "accent_soft": "#3D0A16",
+    "text_primary": "#F4F4F5",
+    "text_muted": "#A1A1AA",
+    "text_subtle": "#71717A",
+    "border": "#292930",
+    "grid_dot": "#1E1E24",
+    "font_sans": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
+    "font_mono": "'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+  },
+  "experience": [
+    {
+      "id": "01",
+      "organization": "SynitySoft",
+      "role": "Co-Founder & Board Director"
+    },
+    {
+      "id": "02",
+      "organization": "Haalkhata",
+      "role": "Backend, AI & Production Engineer"
+    }
+  ],
+  "projects": [
+    {
+      "index": "01",
+      "slug": "oneday-tour-management",
+      "name": "Oneday Tour Management",
+      "category": "Tour Management / Web Application",
+      "description": "A tour planning and management platform.",
+      "url": "https://github.com/shahriarrahman027/Oneday_tour_management",
+      "technologies": ["React", "TypeScript", "Vite", "Supabase", "PostgreSQL"]
+    },
+    {
+      "index": "02",
+      "slug": "pragcare",
+      "name": "PragCare",
+      "category": "Healthcare Platform",
+      "description": "A maternal healthcare platform connecting mothers, doctors, and clinics.",
+      "url": "https://github.com/shahriarrahman027/PragCare",
+      "technologies": ["React", "TypeScript", "Vite", "Tailwind CSS", "Three.js"]
+    },
+    {
+      "index": "03",
+      "slug": "ai-hms-adoption-prediction",
+      "name": "AI-HMS Adoption Prediction",
+      "category": "Machine Learning",
+      "description": "A machine learning project focused on adoption prediction.",
+      "url": "https://github.com/shahriarrahman027/AI-HMS-Adoption-Prediction",
+      "technologies": ["Python", "Scikit-learn", "Pandas", "NumPy", "Matplotlib", "Flask", "Java"]
+    },
+    {
+      "index": "04",
+      "slug": "house-price-prediction",
+      "name": "House Price Prediction",
+      "category": "Machine Learning",
+      "description": "A machine learning project for house price prediction.",
+      "url": "https://github.com/shahriarrahman027/house-price-prediction",
+      "technologies": ["Python", "NumPy", "Pandas", "Matplotlib", "Seaborn", "SciPy"]
+    },
+    {
+      "index": "05",
+      "slug": "shahriar-rahman",
+      "name": "Shahriar Rahman",
+      "category": "Personal Platform",
+      "description": "My personal platform and creative archive.",
+      "url": "https://github.com/shahriarrahman027/Shahriar-Rahman",
+      "technologies": ["Astro", "TypeScript", "React", "CSS Tokens", "Vercel"]
+    },
+    {
+      "index": "06",
+      "slug": "synitysoft-website",
+      "name": "SynitySoft Website",
+      "category": "Software & Technology",
+      "description": "Official SynitySoft website.",
+      "url": "https://github.com/Synity-Soft/SynitySoft-Website",
+      "technologies": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"]
+    },
+    {
+      "index": "07",
+      "slug": "haalkhata",
+      "name": "Haalkhata",
+      "category": "AI-powered Retail & Backend Systems",
+      "description": "An AI-powered digital ledger and grocery retail operating system designed for neighborhood grocers in Bangladesh.",
+      "url": "https://github.com/Synity-Soft/-Haalkhata-",
+      "technologies": ["React", "TypeScript", "FastAPI", "scikit-learn", "Google Gemini"]
+    }
+  ],
+  "tech_stack": {
+    "used_in_projects": {
+      "label": "USED IN PROJECTS",
+      "subtitle": "Languages, libraries, and platforms applied across repositories",
+      "groups": [
+        {
+          "title": "LANGUAGES & CORE",
+          "items": ["Python", "C", "TypeScript"]
+        },
+        {
+          "title": "DATA & ML",
+          "items": ["NumPy", "Pandas", "Matplotlib", "Seaborn", "Scikit-learn"]
+        },
+        {
+          "title": "WEB & BACKEND",
+          "items": ["React", "FastAPI", "PostgreSQL"]
+        },
+        {
+          "title": "VERSION CONTROL",
+          "items": ["Git", "GitHub"]
+        }
+      ]
+    },
+    "currently_exploring": {
+      "label": "CURRENTLY EXPLORING",
+      "subtitle": "Research directions and areas under active study",
+      "items": [
+        "Deep Learning",
+        "Natural Language Processing",
+        "Computer Vision",
+        "AI Engineering & Agents"
+      ]
+    }
+  },
+  "contacts": [
+    {
+      "id": "github",
+      "label": "GITHUB",
+      "handle": "@shahriarrahman027",
+      "url": "https://github.com/shahriarrahman027"
+    },
+    {
+      "id": "linkedin",
+      "label": "LINKEDIN",
+      "handle": "Md. Shahriar Rahman",
+      "url": "https://www.linkedin.com/in/md-shahriar-rahman-25a421246"
+    },
+    {
+      "id": "email",
+      "label": "EMAIL",
+      "handle": "shahriarrahman219@gmail.com",
+      "url": "mailto:shahriarrahman219@gmail.com"
+    },
+    {
+      "id": "portfolio",
+      "label": "PORTFOLIO",
+      "handle": "shahriarrahman.vercel.app",
+      "url": "https://shahriarrahman.vercel.app/en"
+    }
+  ]
+}
