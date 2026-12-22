@@ -1,102 +1,50 @@
+<!-- GitHub Profile Dashboard — built with custom SVGs and scripts/generate.py -->
 <div align="center">
-
-# Hi 👋 I'm Shahriar Rahman
-
-<a href="https://github.com/shahriarrahman027">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&duration=2500&pause=1000&color=75EBD3&center=true&vCenter=true&width=500&lines=Shahriar+Rahman;CSE+Undergraduate;Python+Learner;AI+%2F+ML+%2F+NLP+Explorer" />
-</a>
-<br/>
-
-🎓 CSE Undergraduate Student  
-🤖 Learning AI / ML / NLP  
-🐍 Python Developer  
-🎬 Movie & Storytelling Enthusiast  
-📚 Currently learning Machine Learning  
-
-<br/>
-<a href="mailto:shahriarrahman219@gmail.com">
-    <img src="https://img.shields.io/badge/Email-red?style=flat-square&logo=gmail&logoColor=white">
-</a>
-
-<a href="https://github.com/shahriarrahman027">
-    <img src="https://img.shields.io/badge/GitHub-black?style=flat-square&logo=github">
-</a>
-
-<a href="https://www.linkedin.com/in/md-shahriar-rahman-25a421246">
-    <img src="https://img.shields.io/badge/LinkedIn-blue?style=flat-square&logo=linkedin">
-</a>
-
-<br/><br/>
-
+  <a href="https://github.com/shahriarrahman027">
+    <img src="https://github.com/shahriarrahman027.png" width="84" height="84" alt="Md. Shahriar Rahman" />
+  </a><br />
+  <img src="assets/header.svg" width="760" alt="SHAHRIAR — CSE UNDERGRADUATE / AI &amp; ML EXPLORER / BUILDER" />
 </div>
 
-
 <div align="center">
-
-<img src="https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif" width="450" />
-
--------- 
-
-<div align="center">
-    <img width="45%" src="src/files/profile_3.gif" alt="Signature.gif">
+  <img src="assets/about.svg" width="760" alt="About Md. Shahriar Rahman" />
 </div>
 
-## 💻 Tech Stack:
-
-![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-
-### 📊 Data Analysis & Visualization
-
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
-
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-
-![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge)
-
-![Seaborn](https://img.shields.io/badge/Seaborn-4C72B0?style=for-the-badge)
-
-### 🤖 Machine Learning
-
-![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
-
-## 📊 GitHub Stats
-
-![GitHub Stats](https://github-readme-stats-sigma-five.vercel.app/api?username=shahriarrahman027&show_icons=true&theme=tokyonight&include_all_commits=true&count_private=true&show=reviews,discussions_started,discussions_answered,prs_merged,prs_merged_percentage&rank_icon=github)
-<br/>
-
-![Top Languages](https://github-readme-stats-sigma-five.vercel.app/api/top-langs/?username=shahriarrahman027&layout=compact&theme=tokyonight)
-
-<br/>
-
-![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=shahriarrahman027&theme=tokyo-night)
-
-<br/>
-
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=shahriarrahman027&theme=tokyonight" />
-
+<div align="center">
+  <img src="assets/pixel-avatar.svg" width="760" alt="Animated Pixel-Art Developer Console" />
 </div>
 
----
-
 <div align="center">
-
-## 🚀 Projects
-
-| Project | Technologies | Description |
-|--|--|--|
-| [Event Seating Allocator](https://github.com/shahriarrahman027/Event-Seating-Allocator) | ![Python](https://img.shields.io/badge/Python-blue?style=flat-square&logo=python) | Simple system to allocate seats for events using Python logic |
-| [First Python Project](https://github.com/shahriarrahman027/first_python-project) | ![Python](https://img.shields.io/badge/Python-blue?style=flat-square&logo=python) | Beginner-level Python practice project |
-| [Python Mini Projects](https://github.com/shahriarrahman027/python-mini-projects) | ![Python](https://img.shields.io/badge/Python-blue?style=flat-square&logo=python) | Collection of small Python practice projects |
-
+  <img src="assets/experience.svg" width="760" alt="Professional Experience — SynitySoft and Haalkhata" />
 </div>
 
----
+<div align="center">
+  <img src="assets/projects-header.svg" width="760" alt="05 — Featured Projects" /><br />
+  <a href="https://github.com/shahriarrahman027/Oneday_tour_management"><img src="assets/projects/01-oneday-tour-management.svg" width="376" alt="Oneday Tour Management" /></a> <a href="https://github.com/shahriarrahman027/PragCare"><img src="assets/projects/02-pragcare.svg" width="376" alt="PragCare" /></a><br />
+  <a href="https://github.com/shahriarrahman027/AI-HMS-Adoption-Prediction"><img src="assets/projects/03-ai-hms-adoption-prediction.svg" width="376" alt="AI-HMS Adoption Prediction" /></a> <a href="https://github.com/shahriarrahman027/house-price-prediction"><img src="assets/projects/04-house-price-prediction.svg" width="376" alt="House Price Prediction" /></a><br />
+  <a href="https://github.com/shahriarrahman027/Shahriar-Rahman"><img src="assets/projects/05-shahriar-rahman.svg" width="376" alt="Shahriar Rahman" /></a> <a href="https://github.com/Synity-Soft/SynitySoft-Website"><img src="assets/projects/06-synitysoft-website.svg" width="376" alt="SynitySoft Website" /></a><br />
+  <a href="https://github.com/Synity-Soft/-Haalkhata-"><img src="assets/projects/07-haalkhata.svg" width="760" alt="Haalkhata" /></a>
+</div>
 
 <div align="center">
+  <img src="assets/tech-stack.svg" width="760" alt="Technology Stack — Applied in Projects vs Currently Exploring" />
+</div>
 
-## 📫 Connect With Me
-GitHub: https://github.com/shahriarrahman027
+<div align="center">
+  <img src="assets/stats-header.svg" width="760" alt="07 — GitHub Telemetry and Contribution Activity" /><br />
+  <a href="https://github.com/shahriarrahman027"><img src="https://github-stats-extended.vercel.app/api?username=shahriarrahman027&amp;show_icons=true&amp;include_all_commits=true&amp;rank_icon=github&amp;bg_color=17171C&amp;border_color=292930&amp;title_color=F4F4F5&amp;text_color=A1A1AA&amp;icon_color=DC143C&amp;ring_color=DC143C&amp;border_radius=8" width="444" alt="GitHub Stats for shahriarrahman027" /></a>
+  <a href="https://github.com/shahriarrahman027"><img src="https://github-stats-extended.vercel.app/api/top-langs/?username=shahriarrahman027&amp;layout=compact&amp;bg_color=17171C&amp;border_color=292930&amp;title_color=F4F4F5&amp;text_color=A1A1AA&amp;border_radius=8" width="308" alt="Top Languages for shahriarrahman027" /></a><br />
+  <a href="https://github.com/shahriarrahman027"><img src="https://streak-stats.demolab.com/?user=shahriarrahman027&amp;background=17171C&amp;border=292930&amp;stroke=292930&amp;ring=DC143C&amp;fire=DC143C&amp;currStreakNum=F4F4F5&amp;sideNums=F4F4F5&amp;currStreakLabel=DC143C&amp;sideLabels=A1A1AA&amp;dates=71717A&amp;border_radius=8" width="520" alt="Contribution Streak for shahriarrahman027" /></a><br />
+  <img src="assets/contribution-art.svg" width="760" alt="Contribution Signal Pixel Visualization" /><br />
+  <a href="https://github.com/shahriarrahman027"><img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=shahriarrahman027&amp;bg_color=17171C&amp;color=A1A1AA&amp;line=DC143C&amp;point=F4F4F5&amp;area=true&amp;area_color=DC143C&amp;hide_border=false&amp;border_color=292930&amp;title_color=F4F4F5&amp;radius=8" width="760" alt="Contribution Activity Graph for shahriarrahman027" /></a><br />
+  <sub>Live telemetry sourced from public GitHub endpoints — view full activity directly on <a href="https://github.com/shahriarrahman027">github.com/shahriarrahman027</a>.</sub>
+</div>
 
-</div>                
+<div align="center">
+  <img src="assets/contact-header.svg" width="760" alt="09 — Channels and Contact Links" /><br />
+  <a href="https://github.com/shahriarrahman027"><img src="assets/links/github.svg" width="184" alt="GITHUB — @shahriarrahman027" /></a> <a href="https://www.linkedin.com/in/md-shahriar-rahman-25a421246"><img src="assets/links/linkedin.svg" width="184" alt="LINKEDIN — Md. Shahriar Rahman" /></a> <a href="mailto:shahriarrahman219@gmail.com"><img src="assets/links/email.svg" width="184" alt="EMAIL — shahriarrahman219@gmail.com" /></a> <a href="https://shahriarrahman.vercel.app/en"><img src="assets/links/portfolio.svg" width="184" alt="PORTFOLIO — shahriarrahman.vercel.app" /></a>
+</div>
+
+<div align="center">
+  <img src="assets/footer.svg" width="760" alt="Dashboard Footer" />
+</div>
